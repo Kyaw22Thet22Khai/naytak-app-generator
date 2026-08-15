@@ -28,11 +28,21 @@ export default function BlogMagazine({ model }) {
       <main className="blm-layout">
         {hero && (
           <article className="blm-hero">
-            <BlogCover post={hero} className="blm-hero-img" fallback="blm-hero-img blm-fallback" />
+            <BlogCover
+              post={hero}
+              className="blm-hero-img"
+              fallback="blm-hero-img blm-fallback"
+            />
             <div className="blm-hero-body">
-              <time className="blm-date">{formatDate(hero.date) || "No date"}</time>
-              <h2 className="blm-hero-title">{hero.title || "Untitled post"}</h2>
-              {hero.excerpt && <p className="blm-hero-excerpt">{hero.excerpt}</p>}
+              <time className="blm-date">
+                {formatDate(hero.date) || "No date"}
+              </time>
+              <h2 className="blm-hero-title">
+                {hero.title || "Untitled post"}
+              </h2>
+              {hero.excerpt && (
+                <p className="blm-hero-excerpt">{hero.excerpt}</p>
+              )}
               {hero.tags?.length > 0 && (
                 <div className="blm-tags">
                   {hero.tags.map((t, i) => (
@@ -49,10 +59,18 @@ export default function BlogMagazine({ model }) {
           <div className="blm-grid">
             {rest.map((p) => (
               <article className="blm-card" key={p.slug}>
-                <BlogCover post={p} className="blm-card-img" fallback="blm-card-img blm-fallback" />
+                <BlogCover
+                  post={p}
+                  className="blm-card-img"
+                  fallback="blm-card-img blm-fallback"
+                />
                 <div className="blm-card-body">
-                  <time className="blm-date">{formatDate(p.date) || "No date"}</time>
-                  <h3 className="blm-card-title">{p.title || "Untitled post"}</h3>
+                  <time className="blm-date">
+                    {formatDate(p.date) || "No date"}
+                  </time>
+                  <h3 className="blm-card-title">
+                    {p.title || "Untitled post"}
+                  </h3>
                   {p.excerpt && <p className="blm-card-excerpt">{p.excerpt}</p>}
                   {p.tags?.length > 0 && (
                     <div className="blm-tags">

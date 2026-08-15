@@ -10,7 +10,13 @@ import {
   Textarea,
   IconPlus,
 } from "naytak-react-ui";
-import { ImageUpload, RemoveButton, TagAdder, TagList, WzField } from "../ui.jsx";
+import {
+  ImageUpload,
+  RemoveButton,
+  TagAdder,
+  TagList,
+  WzField,
+} from "../ui.jsx";
 
 /** Step 2 — author and manage blog posts. */
 export default function BlogPostsStep({ model, update, fieldErrors }) {
@@ -37,7 +43,10 @@ export default function BlogPostsStep({ model, update, fieldErrors }) {
     );
 
   const removePost = (i) =>
-    update("posts", model.posts.filter((_, idx) => idx !== i));
+    update(
+      "posts",
+      model.posts.filter((_, idx) => idx !== i),
+    );
 
   return (
     <div className="wz-step">

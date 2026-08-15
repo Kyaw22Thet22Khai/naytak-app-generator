@@ -73,7 +73,7 @@ export default function BlogThemeStep({ model, update }) {
       t.mode === d.theme &&
       t.primary === d.primary &&
       t.accent === d.accent &&
-      t.font === d.font
+      t.font === d.font,
   );
   const selectedId =
     d.themeId && BLOG_THEMES.some((t) => t.id === d.themeId)

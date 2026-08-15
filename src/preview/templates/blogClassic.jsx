@@ -38,9 +38,7 @@ export default function BlogClassic({ model }) {
                   aria-hidden="true"
                 />
               ) : null}
-              <time className="bl-date">
-                {formatDate(p.date) || "No date"}
-              </time>
+              <time className="bl-date">{formatDate(p.date) || "No date"}</time>
               <h2 className="bl-post-title">{p.title || "Untitled post"}</h2>
               {p.excerpt && <p className="bl-excerpt">{p.excerpt}</p>}
               {p.tags?.length > 0 && (

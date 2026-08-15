@@ -32,7 +32,10 @@ export default function BlogWizard({ model, setModel }) {
   const update = (path, value) => setModel((m) => updatePath(m, path, value));
   const StepComponent = STEP_DEFS[step].component;
   const last = step === STEP_DEFS.length - 1;
-  const validation = useMemo(() => validateBlogStep(step, model), [step, model]);
+  const validation = useMemo(
+    () => validateBlogStep(step, model),
+    [step, model],
+  );
   const fieldErrors = useMemo(() => {
     const map = {};
     for (const e of validation.errors) map[e.path] = e.message;

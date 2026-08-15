@@ -67,7 +67,11 @@ export default function BlogExportStep({ model }) {
             }>
             <IconFileCode size={18} /> Download index.html
           </Button>
-          <CopyButton value={indexHtml} label="Copy HTML" copiedLabel="Copied!" />
+          <CopyButton
+            value={indexHtml}
+            label="Copy HTML"
+            copiedLabel="Copied!"
+          />
         </Stack>
 
         <div>

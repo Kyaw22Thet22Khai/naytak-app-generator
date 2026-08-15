@@ -29,10 +29,10 @@ const DEVICES = [
 const GENERATORS = {
   portfolio: {
     title: "Portfolio",
-    subtitle: "Phase 1 — resumes & personal sites",
+    subtitle: "Resumes & personal sites",
     icon: "🖼️",
   },
-  blog: { title: "Blog", subtitle: "Phase 2 — blogs & journals", icon: "✍️" },
+  blog: { title: "Blog", subtitle: "Blogs & journals", icon: "✍️" },
 };
 
 function Launcher({ onSelect }) {
@@ -111,16 +111,21 @@ export default function App() {
         </div>
         <div className="app-header-actions">
           {screen !== "home" && (
-            <Button variant="ghost" size="sm" onClick={() => setScreen("home")}>
-              <IconHome size={16} /> Home
-            </Button>
+            <>
+              <Button
+                variant="light"
+                size="sm"
+                onClick={() => setScreen("home")}>
+                <IconHome size={16} /> Home
+              </Button>
+              <Button variant="light" size="sm" onClick={loadSample}>
+                <IconSparkles size={16} /> Load sample
+              </Button>
+              <Button variant="ghost" size="sm" onClick={reset}>
+                <IconRefresh size={16} /> Reset
+              </Button>
+            </>
           )}
-          <Button variant="light" size="sm" onClick={loadSample}>
-            <IconSparkles size={16} /> Load sample
-          </Button>
-          <Button variant="ghost" size="sm" onClick={reset}>
-            <IconRefresh size={16} /> Reset
-          </Button>
         </div>
       </header>
 

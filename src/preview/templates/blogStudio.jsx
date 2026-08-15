@@ -30,9 +30,15 @@ export default function BlogStudio({ model }) {
         {posts.length === 0 && <p className="blt-empty">No posts yet.</p>}
         {posts.map((p) => (
           <article className="blt-post" key={p.slug}>
-            <BlogCover post={p} className="blt-cover" fallback="blt-cover blt-fallback" />
+            <BlogCover
+              post={p}
+              className="blt-cover"
+              fallback="blt-cover blt-fallback"
+            />
             <div className="blt-body">
-              <time className="blt-date">{formatDate(p.date) || "No date"}</time>
+              <time className="blt-date">
+                {formatDate(p.date) || "No date"}
+              </time>
               <h2 className="blt-title">{p.title || "Untitled post"}</h2>
               {p.excerpt && <p className="blt-excerpt">{p.excerpt}</p>}
               {p.tags?.length > 0 && (

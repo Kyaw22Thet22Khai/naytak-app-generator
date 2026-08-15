@@ -37,7 +37,11 @@ function socialIcon(platform) {
   }</svg>`;
 }
 
-function socialLinks(socials, listClass = "socials", itemClass = "social-link") {
+function socialLinks(
+  socials,
+  listClass = "socials",
+  itemClass = "social-link",
+) {
   if (!socials?.length) return "";
   return `<div class="${listClass}">${socials
     .map(
@@ -115,8 +119,12 @@ ${body}
 /** Shared index header (masthead) used by most templates. */
 function masthead(model, { className = "", innerClass = "" } = {}) {
   const m = model.meta;
-  const tagline = m.tagline ? `<p class="mh-tagline">${esc(m.tagline)}</p>` : "";
-  const desc = m.description ? `<p class="mh-desc">${esc(m.description)}</p>` : "";
+  const tagline = m.tagline
+    ? `<p class="mh-tagline">${esc(m.tagline)}</p>`
+    : "";
+  const desc = m.description
+    ? `<p class="mh-desc">${esc(m.description)}</p>`
+    : "";
   return `<header class="masthead ${className}">
     <div class="masthead-inner ${innerClass}">
       <h1 class="mh-title"><a href="./index.html">${esc(m.title || "Untitled Blog")}</a></h1>
@@ -149,8 +157,14 @@ function articleHeader(model, post, { className = "", innerClass = "" } = {}) {
 
 function articleNav(prev, next) {
   const links = [];
-  if (prev) links.push(`<a class="pager prev" href="posts/${prev.slug}.html">← ${esc(prev.title)}</a>`);
-  if (next) links.push(`<a class="pager next" href="posts/${next.slug}.html">${esc(next.title)} →</a>`);
+  if (prev)
+    links.push(
+      `<a class="pager prev" href="posts/${prev.slug}.html">← ${esc(prev.title)}</a>`,
+    );
+  if (next)
+    links.push(
+      `<a class="pager next" href="posts/${next.slug}.html">${esc(next.title)} →</a>`,
+    );
   return `<nav class="article-pager">${links.join("")}</nav>`;
 }
 
@@ -175,12 +189,29 @@ function renderIndexClassic(model) {
   const body = `${blogNav(model, "index")}${masthead(model)}
   <main class="layout"><div class="posts">${list || "<p class='empty'>No posts yet.</p>"}</div></main>
   ${footer(model)}`;
-  return pageShell(model, model.meta.title || "Blog", buildClassicCss(model), body);
+  return pageShell(
+    model,
+    model.meta.title || "Blog",
+    buildClassicCss(model),
+    body,
+  );
 }
 
 function renderPostClassic(model, post, i, total) {
-  const prev = i > 0 ? { slug: postSlug(model.posts[i - 1], i - 1), title: model.posts[i - 1].title } : null;
-  const next = i < total - 1 ? { slug: postSlug(model.posts[i + 1], i + 1), title: model.posts[i + 1].title } : null;
+  const prev =
+    i > 0
+      ? {
+          slug: postSlug(model.posts[i - 1], i - 1),
+          title: model.posts[i - 1].title,
+        }
+      : null;
+  const next =
+    i < total - 1
+      ? {
+          slug: postSlug(model.posts[i + 1], i + 1),
+          title: model.posts[i + 1].title,
+        }
+      : null;
   const body = `${blogNav(model, "post")}
   <main class="layout"><article class="article">
     ${articleHeader(model, post)}
@@ -189,7 +220,12 @@ function renderPostClassic(model, post, i, total) {
     ${articleNav(prev, next)}
   </article></main>
   ${footer(model)}`;
-  return pageShell(model, `${post.title} · ${model.meta.title}`, buildClassicCss(model), body);
+  return pageShell(
+    model,
+    `${post.title} · ${model.meta.title}`,
+    buildClassicCss(model),
+    body,
+  );
 }
 
 function buildClassicCss(model) {
@@ -256,12 +292,29 @@ function renderIndexMagazine(model) {
     ${grid ? `<div class="mz-grid">${grid}</div>` : ""}
   </main>
   ${footer(model)}`;
-  return pageShell(model, model.meta.title || "Blog", buildMagazineCss(model), body);
+  return pageShell(
+    model,
+    model.meta.title || "Blog",
+    buildMagazineCss(model),
+    body,
+  );
 }
 
 function renderPostMagazine(model, post, i, total) {
-  const prev = i > 0 ? { slug: postSlug(model.posts[i - 1], i - 1), title: model.posts[i - 1].title } : null;
-  const next = i < total - 1 ? { slug: postSlug(model.posts[i + 1], i + 1), title: model.posts[i + 1].title } : null;
+  const prev =
+    i > 0
+      ? {
+          slug: postSlug(model.posts[i - 1], i - 1),
+          title: model.posts[i - 1].title,
+        }
+      : null;
+  const next =
+    i < total - 1
+      ? {
+          slug: postSlug(model.posts[i + 1], i + 1),
+          title: model.posts[i + 1].title,
+        }
+      : null;
   const body = `${blogNav(model, "post")}
   <main class="mz-layout mz-article">
     ${articleHeader(model, post, { className: "mz-a-head", innerClass: "" })}
@@ -270,7 +323,12 @@ function renderPostMagazine(model, post, i, total) {
     ${articleNav(prev, next)}
   </main>
   ${footer(model)}`;
-  return pageShell(model, `${post.title} · ${model.meta.title}`, buildMagazineCss(model), body);
+  return pageShell(
+    model,
+    `${post.title} · ${model.meta.title}`,
+    buildMagazineCss(model),
+    body,
+  );
 }
 
 function buildMagazineCss(model) {
@@ -328,12 +386,29 @@ function renderIndexMinimal(model) {
   </header>
   <main class="mn-layout">${list || "<p class='empty'>No posts yet.</p>"}</main>
   ${footer(model)}`;
-  return pageShell(model, model.meta.title || "Blog", buildMinimalCss(model), body);
+  return pageShell(
+    model,
+    model.meta.title || "Blog",
+    buildMinimalCss(model),
+    body,
+  );
 }
 
 function renderPostMinimal(model, post, i, total) {
-  const prev = i > 0 ? { slug: postSlug(model.posts[i - 1], i - 1), title: model.posts[i - 1].title } : null;
-  const next = i < total - 1 ? { slug: postSlug(model.posts[i + 1], i + 1), title: model.posts[i + 1].title } : null;
+  const prev =
+    i > 0
+      ? {
+          slug: postSlug(model.posts[i - 1], i - 1),
+          title: model.posts[i - 1].title,
+        }
+      : null;
+  const next =
+    i < total - 1
+      ? {
+          slug: postSlug(model.posts[i + 1], i + 1),
+          title: model.posts[i + 1].title,
+        }
+      : null;
   const body = `${blogNav(model, "post")}
   <main class="mn-layout">
     <article class="mn-article">
@@ -345,7 +420,12 @@ function renderPostMinimal(model, post, i, total) {
     </article>
   </main>
   ${footer(model)}`;
-  return pageShell(model, `${post.title} · ${model.meta.title}`, buildMinimalCss(model), body);
+  return pageShell(
+    model,
+    `${post.title} · ${model.meta.title}`,
+    buildMinimalCss(model),
+    body,
+  );
 }
 
 function buildMinimalCss(model) {
@@ -391,9 +471,10 @@ function renderIndexSidebar(model) {
       </article>`,
     )
     .join("");
-  const avatar = m.avatarDataUrl || m.avatarUrl
-    ? `<img class="sb-avatar" src="${attrHref(m.avatarDataUrl || m.avatarUrl)}" alt="${esc(m.author)}" />`
-    : `<div class="sb-avatar sb-avatar-fallback">${esc((m.author || "A")[0].toUpperCase())}</div>`;
+  const avatar =
+    m.avatarDataUrl || m.avatarUrl
+      ? `<img class="sb-avatar" src="${attrHref(m.avatarDataUrl || m.avatarUrl)}" alt="${esc(m.author)}" />`
+      : `<div class="sb-avatar sb-avatar-fallback">${esc((m.author || "A")[0].toUpperCase())}</div>`;
   const recent = posts
     .slice(0, 5)
     .map((p) => `<li><a href="posts/${p.slug}.html">${esc(p.title)}</a></li>`)
@@ -418,8 +499,20 @@ function renderIndexSidebar(model) {
 
 function renderPostSidebar(model, post, i, total) {
   const m = model.meta;
-  const prev = i > 0 ? { slug: postSlug(model.posts[i - 1], i - 1), title: model.posts[i - 1].title } : null;
-  const next = i < total - 1 ? { slug: postSlug(model.posts[i + 1], i + 1), title: model.posts[i + 1].title } : null;
+  const prev =
+    i > 0
+      ? {
+          slug: postSlug(model.posts[i - 1], i - 1),
+          title: model.posts[i - 1].title,
+        }
+      : null;
+  const next =
+    i < total - 1
+      ? {
+          slug: postSlug(model.posts[i + 1], i + 1),
+          title: model.posts[i + 1].title,
+        }
+      : null;
   const recent = model.posts
     .map((p, j) => ({ ...p, slug: postSlug(p, j) }))
     .filter((_, j) => j !== i)
@@ -444,7 +537,12 @@ function renderPostSidebar(model, post, i, total) {
     </aside>
   </div>
   ${footer(model)}`;
-  return pageShell(model, `${post.title} · ${m.title}`, buildSidebarCss(model), body);
+  return pageShell(
+    model,
+    `${post.title} · ${m.title}`,
+    buildSidebarCss(model),
+    body,
+  );
 }
 
 function buildSidebarCss(model) {
@@ -497,12 +595,29 @@ function renderIndexJournal(model) {
   const body = `${blogNav(model, "index")}${masthead(model)}
   <main class="jr-layout"><div class="jr-list">${entries || "<p class='empty'>No posts yet.</p>"}</div></main>
   ${footer(model)}`;
-  return pageShell(model, model.meta.title || "Blog", buildJournalCss(model), body);
+  return pageShell(
+    model,
+    model.meta.title || "Blog",
+    buildJournalCss(model),
+    body,
+  );
 }
 
 function renderPostJournal(model, post, i, total) {
-  const prev = i > 0 ? { slug: postSlug(model.posts[i - 1], i - 1), title: model.posts[i - 1].title } : null;
-  const next = i < total - 1 ? { slug: postSlug(model.posts[i + 1], i + 1), title: model.posts[i + 1].title } : null;
+  const prev =
+    i > 0
+      ? {
+          slug: postSlug(model.posts[i - 1], i - 1),
+          title: model.posts[i - 1].title,
+        }
+      : null;
+  const next =
+    i < total - 1
+      ? {
+          slug: postSlug(model.posts[i + 1], i + 1),
+          title: model.posts[i + 1].title,
+        }
+      : null;
   const body = `${blogNav(model, "post")}
   <main class="jr-layout"><article class="jr-article">
     ${articleHeader(model, post)}
@@ -511,7 +626,12 @@ function renderPostJournal(model, post, i, total) {
     ${articleNav(prev, next)}
   </article></main>
   ${footer(model)}`;
-  return pageShell(model, `${post.title} · ${model.meta.title}`, buildJournalCss(model), body);
+  return pageShell(
+    model,
+    `${post.title} · ${model.meta.title}`,
+    buildJournalCss(model),
+    body,
+  );
 }
 
 function buildJournalCss(model) {
@@ -563,12 +683,29 @@ function renderIndexStudio(model) {
   const body = `${blogNav(model, "index")}${masthead(model, { className: "st-masthead", innerClass: "st-mh-inner" })}
   <main class="st-layout">${list || "<p class='empty'>No posts yet.</p>"}</main>
   ${footer(model)}`;
-  return pageShell(model, model.meta.title || "Blog", buildStudioCss(model), body);
+  return pageShell(
+    model,
+    model.meta.title || "Blog",
+    buildStudioCss(model),
+    body,
+  );
 }
 
 function renderPostStudio(model, post, i, total) {
-  const prev = i > 0 ? { slug: postSlug(model.posts[i - 1], i - 1), title: model.posts[i - 1].title } : null;
-  const next = i < total - 1 ? { slug: postSlug(model.posts[i + 1], i + 1), title: model.posts[i + 1].title } : null;
+  const prev =
+    i > 0
+      ? {
+          slug: postSlug(model.posts[i - 1], i - 1),
+          title: model.posts[i - 1].title,
+        }
+      : null;
+  const next =
+    i < total - 1
+      ? {
+          slug: postSlug(model.posts[i + 1], i + 1),
+          title: model.posts[i + 1].title,
+        }
+      : null;
   const body = `${blogNav(model, "post")}
   <main class="st-layout st-article">
     ${articleHeader(model, post, { className: "st-a-head", innerClass: "" })}
@@ -577,7 +714,12 @@ function renderPostStudio(model, post, i, total) {
     ${articleNav(prev, next)}
   </main>
   ${footer(model)}`;
-  return pageShell(model, `${post.title} · ${model.meta.title}`, buildStudioCss(model), body);
+  return pageShell(
+    model,
+    `${post.title} · ${model.meta.title}`,
+    buildStudioCss(model),
+    body,
+  );
 }
 
 function buildStudioCss(model) {
@@ -629,7 +771,12 @@ export function generateBlogSite(model = defaultBlog) {
   const files = { "index.html": renderer.index(model) };
   const total = model.posts.length;
   model.posts.forEach((post, i) => {
-    files[`posts/${postSlug(post, i)}.html`] = renderer.post(model, post, i, total);
+    files[`posts/${postSlug(post, i)}.html`] = renderer.post(
+      model,
+      post,
+      i,
+      total,
+    );
   });
   files["README.md"] = `# ${model.meta.title || "Blog"}
 
