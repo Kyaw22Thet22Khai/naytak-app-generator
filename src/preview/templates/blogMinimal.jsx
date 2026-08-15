@@ -1,5 +1,6 @@
 import { getBlogDesignTokens } from "../../model/blog.js";
 import { orderedPosts, formatDate } from "../blogShared.js";
+import { BlogBanner } from "../blogSharedUI.jsx";
 import { SocialLinks } from "../shared.jsx";
 import "./blogMinimal.css";
 
@@ -13,6 +14,7 @@ export default function BlogMinimal({ model }) {
       <nav className="bln-topbar">
         <span className="bln-brand">{m.title || "Blog"}</span>
       </nav>
+      <BlogBanner model={model} className="bln-banner" />
       <header className="bln-head">
         <h1 className="bln-head-title">{m.title || "Untitled Blog"}</h1>
         {m.tagline && <p className="bln-head-tagline">{m.tagline}</p>}

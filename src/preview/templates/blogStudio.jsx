@@ -1,6 +1,6 @@
 import { getBlogDesignTokens } from "../../model/blog.js";
 import { orderedPosts, formatDate } from "../blogShared.js";
-import { BlogCover } from "../blogSharedUI.jsx";
+import { BlogBanner, BlogCover } from "../blogSharedUI.jsx";
 import { SocialLinks } from "../shared.jsx";
 import "./blogStudio.css";
 
@@ -14,6 +14,7 @@ export default function BlogStudio({ model }) {
       <nav className="blt-topbar">
         <span className="blt-brand">{m.title || "Blog"}</span>
       </nav>
+      <BlogBanner model={model} className="blt-banner" />
       <header className="blt-masthead">
         <div className="blt-mh-inner">
           <h1 className="blt-mh-title">{m.title || "Untitled Blog"}</h1>

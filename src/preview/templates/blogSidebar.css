@@ -21,6 +21,14 @@
   font-weight: 700;
   color: var(--pf-text);
 }
+.bls-banner {
+  width: 100%;
+  max-width: 1000px;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
 .bls-masthead {
   padding: 32px 20px 16px;
   max-width: 1000px;
@@ -155,6 +163,9 @@
   }
 }
 @container (max-width: 560px) {
+  .bls-banner {
+    height: 150px;
+  }
   .bls-post {
     grid-template-columns: 1fr;
   }

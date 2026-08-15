@@ -1,6 +1,6 @@
 import { getBlogDesignTokens } from "../../model/blog.js";
 import { orderedPosts, formatDate } from "../blogShared.js";
-import { BlogCover } from "../blogSharedUI.jsx";
+import { BlogBanner, BlogCover } from "../blogSharedUI.jsx";
 import { SocialLinks } from "../shared.jsx";
 import "./blogMagazine.css";
 
@@ -15,6 +15,7 @@ export default function BlogMagazine({ model }) {
       <nav className="blm-topbar">
         <span className="blm-brand">{m.title || "Blog"}</span>
       </nav>
+      <BlogBanner model={model} className="blm-banner" />
       <header className="blm-masthead">
         <h1 className="blm-mh-title">{m.title || "Untitled Blog"}</h1>
         {m.tagline && <p className="blm-mh-tagline">{m.tagline}</p>}

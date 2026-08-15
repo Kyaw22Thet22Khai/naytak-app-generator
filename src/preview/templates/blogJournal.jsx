@@ -1,5 +1,6 @@
 import { getBlogDesignTokens } from "../../model/blog.js";
 import { orderedPosts, formatDate } from "../blogShared.js";
+import { BlogBanner } from "../blogSharedUI.jsx";
 import { SocialLinks } from "../shared.jsx";
 import "./blogJournal.css";
 
@@ -13,6 +14,7 @@ export default function BlogJournal({ model }) {
       <nav className="blj-topbar">
         <span className="blj-brand">{m.title || "Blog"}</span>
       </nav>
+      <BlogBanner model={model} className="blj-banner" />
       <header className="blj-masthead">
         <div className="blj-mh-inner">
           <h1 className="blj-mh-title">{m.title || "Untitled Blog"}</h1>

@@ -23,6 +23,12 @@
   letter-spacing: 0.06em;
   color: var(--pf-text);
 }
+.blt-banner {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
 .blt-masthead {
   text-align: center;
   padding: 48px 20px 32px;
@@ -133,6 +139,9 @@
   font-size: 0.88rem;
 }
 @container (max-width: 760px) {
+  .blt-banner {
+    height: 180px;
+  }
   .blt-post {
     grid-template-columns: 1fr;
   }

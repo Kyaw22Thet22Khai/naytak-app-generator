@@ -21,6 +21,15 @@
   font-weight: 700;
   color: var(--pf-text);
 }
+.blj-banner {
+  width: 100%;
+  max-width: 720px;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+  margin: 18px auto 0;
+}
 .blj-masthead {
   text-align: center;
   padding: 36px 20px 24px;
@@ -138,6 +147,9 @@
   font-size: 0.88rem;
 }
 @container (max-width: 560px) {
+  .blj-banner {
+    height: 150px;
+  }
   .blj-list::before {
     left: 15px;
   }

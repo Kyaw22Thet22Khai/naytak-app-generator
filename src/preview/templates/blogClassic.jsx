@@ -1,5 +1,6 @@
 import { getBlogDesignTokens } from "../../model/blog.js";
 import { orderedPosts, formatDate } from "../blogShared.js";
+import { BlogBanner } from "../blogSharedUI.jsx";
 import { SocialLinks } from "../shared.jsx";
 import "./blogClassic.css";
 
@@ -13,6 +14,7 @@ export default function BlogClassic({ model }) {
       <nav className="bl-topbar">
         <span className="bl-brand">{m.title || "Blog"}</span>
       </nav>
+      <BlogBanner model={model} className="bl-banner" />
       <header className="bl-masthead">
         <div className="bl-mh-inner">
           <h1 className="bl-mh-title">{m.title || "Untitled Blog"}</h1>

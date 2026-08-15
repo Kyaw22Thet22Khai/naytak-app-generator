@@ -1,5 +1,6 @@
 import { getBlogDesignTokens } from "../../model/blog.js";
 import { orderedPosts, formatDate } from "../blogShared.js";
+import { BlogBanner } from "../blogSharedUI.jsx";
 import { SocialLinks } from "../shared.jsx";
 import "./blogSidebar.css";
 
@@ -24,6 +25,7 @@ export default function BlogSidebar({ model }) {
       <nav className="bls-topbar">
         <span className="bls-brand">{m.title || "Blog"}</span>
       </nav>
+      <BlogBanner model={model} className="bls-banner" />
       <header className="bls-masthead">
         <h1 className="bls-mh-title">{m.title || "Untitled Blog"}</h1>
         {m.tagline && <p className="bls-mh-tagline">{m.tagline}</p>}

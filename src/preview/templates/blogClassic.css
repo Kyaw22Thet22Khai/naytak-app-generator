@@ -22,6 +22,15 @@
   font-weight: 700;
   color: var(--pf-text);
 }
+.bl-banner {
+  width: 100%;
+  max-width: 720px;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+  margin: 18px auto 0;
+}
 .bl-masthead {
   text-align: center;
   padding: 40px 20px 24px;
@@ -127,6 +136,9 @@
   font-size: 0.88rem;
 }
 @container (max-width: 560px) {
+  .bl-banner {
+    height: 150px;
+  }
   .bl-masthead {
     padding: 28px 16px 18px;
   }
