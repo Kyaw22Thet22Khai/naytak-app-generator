@@ -1,0 +1,240 @@
+/* Minimal template — typography-first, no cards, generous whitespace.
+   Scoped under .pfmn, themed via the --pf-* tokens set inline on the root. */
+.pfmn {
+  container-type: inline-size;
+  background: var(--pf-bg);
+  color: var(--pf-text);
+  font-family: var(--pf-font);
+  line-height: 1.7;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+.pfmn a {
+  color: var(--pf-primary);
+  text-decoration: none;
+}
+.pfmn a:hover {
+  text-decoration: underline;
+}
+
+.pfmn-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 22px 24px 0;
+}
+.pfmn-brand {
+  font-weight: 700;
+  color: var(--pf-text);
+}
+.pfmn-links {
+  display: flex;
+  gap: 18px;
+}
+.pfmn-links a {
+  color: var(--pf-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.pfmn-links a:hover {
+  color: var(--pf-primary);
+  text-decoration: none;
+}
+.pfmn-nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--pf-text);
+  cursor: pointer;
+  padding: 4px;
+  line-height: 0;
+}
+
+.pfmn-hero {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 88px 24px 56px;
+}
+.pfmn-banner {
+  width: 100%;
+  max-width: 720px;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  margin: 0 auto 26px;
+}
+.pfmn-name {
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+.pfmn-role {
+  font-size: 1.15rem;
+  color: var(--pf-primary);
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+.pfmn-tagline {
+  color: var(--pf-muted);
+  margin: 0 0 28px;
+  font-size: 1.05rem;
+}
+.pfmn-socials {
+  display: flex;
+  gap: 14px;
+}
+.pfmn-social {
+  color: var(--pf-muted);
+  display: grid;
+  place-items: center;
+}
+.pfmn-social:hover {
+  color: var(--pf-primary);
+  text-decoration: none;
+}
+
+.pfmn-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+}
+.pfmn-section {
+  padding: 40px 0;
+  border-top: 1px solid var(--pf-border);
+}
+.pfmn-section-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--pf-muted);
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+.pfmn-text {
+  color: var(--pf-text);
+  margin: 0;
+  font-size: 1rem;
+}
+
+.pfmn-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.pfmn-skill {
+  color: var(--pf-text);
+  font-size: 0.98rem;
+}
+.pfmn-skill::after {
+  content: ",";
+  color: var(--pf-muted);
+}
+.pfmn-skill:last-child::after {
+  content: "";
+}
+
+.pfmn-projects {
+  display: grid;
+  gap: 28px;
+}
+.pfmn-project {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pfmn-project-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pfmn-project h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+.pfmn-meta {
+  color: var(--pf-muted);
+  font-size: 0.88rem;
+  margin: 0;
+}
+.pfmn-links {
+  display: flex;
+  gap: 16px;
+}
+.pfmn-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pfmn-list {
+  display: grid;
+  gap: 14px;
+}
+.pfmn-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pfmn-row-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.pfmn-period {
+  white-space: nowrap;
+}
+
+.pfmn-email {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.pfmn-footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 24px 36px;
+  border-top: 1px solid var(--pf-border);
+  color: var(--pf-muted);
+  font-size: 0.85rem;
+}
+
+@container (max-width: 560px) {
+  .pfmn-nav {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 14px;
+  }
+  .pfmn-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+  }
+  .pfmn-banner {
+    height: 150px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+  }
+  .pfmn-links {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pfmn-links.open {
+    display: flex;
+  }
+  .pfmn-hero {
+    padding: 60px 20px 40px;
+  }
+  .pfmn-main {
+    padding: 0 20px 24px;
+  }
+}

@@ -1,0 +1,39 @@
+/* Per-section background themes.
+   The template root sets `--sec-<id>-bg`; these rules paint the matching
+   section (works for every template's section ids). */
+#pf-about,
+#pfs-about,
+#pfsh-about,
+#pfmn-about {
+  background: var(--sec-about-bg, transparent);
+}
+#pf-skills,
+#pfs-skills,
+#pfsh-skills,
+#pfmn-skills {
+  background: var(--sec-skills-bg, transparent);
+}
+#pf-projects,
+#pfs-projects,
+#pfsh-projects,
+#pfmn-projects {
+  background: var(--sec-projects-bg, transparent);
+}
+#pf-experience,
+#pfs-experience,
+#pfsh-experience,
+#pfmn-experience {
+  background: var(--sec-experience-bg, transparent);
+}
+#pf-education,
+#pfs-education,
+#pfsh-education,
+#pfmn-education {
+  background: var(--sec-education-bg, transparent);
+}
+#pf-contact,
+#pfs-contact,
+#pfsh-contact,
+#pfmn-contact {
+  background: var(--sec-contact-bg, transparent);
+}
