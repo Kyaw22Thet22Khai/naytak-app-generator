@@ -1,0 +1,145 @@
+import { useState } from "react";
+import {
+  Grid,
+  GridItem,
+  Input,
+  SegmentedControl,
+  Select,
+  Stack,
+} from "naytak-react-ui";
+import {
+  ACCENT_PRESETS,
+  COLOR_PRESETS,
+  FONTS,
+  THEME_MODES,
+} from "../../data/design.js";
+
+const HEX_RE = /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/;
+
+function normalizeHex(value) {
+  const s = String(value || "").trim();
+  const n = s.startsWith("#") ? s : `#${s}`;
+  return HEX_RE.test(n) ? n.toLowerCase() : null;
+}
+
+function Swatches({ colors, value, onPick }) {
+  return (
+    <div className="swatches">
+      {colors.map((c) => (
+        <button
+          key={c.value}
+          type="button"
+          className={`swatch${value === c.value ? " selected" : ""}`}
+          style={{ background: c.value }}
+          onClick={() => onPick(c.value)}
+          aria-label={`${c.name} ${c.value}`}
+          title={c.name}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Preset swatches + custom hex input + native picker, with live preview. */
+function ColorControl({ label, presets, value, onPick }) {
+  const [draft, setDraft] = useState("");
+  const validDraft = normalizeHex(draft);
+  return (
+    <div className="color-control">
+      <span className="wz-label">{label}</span>
+      <Swatches
+        colors={presets}
+        value={value}
+        onPick={(c) => {
+          setDraft("");
+          onPick(c);
+        }}
+      />
+      <div className="color-custom">
+        <span
+          className="color-chip"
+          style={{ background: value }}
+          aria-hidden="true"
+        />
+        <Input
+          size="sm"
+          value={draft}
+          placeholder={value}
+          aria-label={`${label} custom hex`}
+          onChange={(e) => {
+            const raw = e.target.value;
+            setDraft(raw);
+            const n = normalizeHex(raw);
+            if (n) onPick(n);
+          }}
+        />
+        <input
+          type="color"
+          className="color-native"
+          value={normalizeHex(value) || "#2563eb"}
+          onChange={(e) => {
+            setDraft("");
+            onPick(e.target.value);
+          }}
+          aria-label={`${label} picker`}
+        />
+      </div>
+      {draft && !validDraft && (
+        <p className="wz-field-error">
+          Enter a 3 or 6 digit hex color, e.g. #2563eb
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Color step — site colors and typography. */
+export default function BlogColorStep({ model, update }) {
+  const d = model.design;
+  return (
+    <div className="wz-step">
+      <Stack spacing={4}>
+        <section>
+          <h3 className="wz-heading">Colors</h3>
+          <Grid container spacing={3}>
+            <GridItem xs={12}>
+              <span className="wz-label">Color mode</span>
+              <SegmentedControl
+                options={THEME_MODES.map((m) => ({
+                  value: m.id,
+                  label: m.label,
+                }))}
+                value={d.theme}
+                onChange={(v) => update("design.theme", v)}
+              />
+            </GridItem>
+            <GridItem xs={12}>
+              <ColorControl
+                label="Primary color"
+                presets={COLOR_PRESETS}
+                value={d.primary}
+                onPick={(v) => update("design.primary", v)}
+              />
+            </GridItem>
+            <GridItem xs={12}>
+              <ColorControl
+                label="Accent color"
+                presets={ACCENT_PRESETS}
+                value={d.accent}
+                onPick={(v) => update("design.accent", v)}
+              />
+            </GridItem>
+            <GridItem xs={12}>
+              <Select
+                label="Font"
+                value={d.font}
+                onChange={(e) => update("design.font", e.target.value)}
+                options={FONTS.map((f) => ({ value: f.name, label: f.name }))}
+              />
+            </GridItem>
+          </Grid>
+        </section>
+      </Stack>
+    </div>
+  );
+}

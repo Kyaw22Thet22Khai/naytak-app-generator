@@ -4,15 +4,19 @@ import {
   SegmentedControl,
   IconRefresh,
   IconSparkles,
+  IconHome,
 } from "naytak-react-ui";
 import {
   defaultPortfolio,
   samplePortfolio,
   STORAGE_KEY,
 } from "./model/portfolio.js";
+import { defaultBlog, sampleBlog, BLOG_STORAGE_KEY } from "./model/blog.js";
 import { usePersistedModel } from "./persist/usePersistedModel.js";
 import PortfolioWizard from "./wizard/portfolioWizard.jsx";
 import PortfolioPreview from "./preview/portfolioPreview.jsx";
+import BlogWizard from "./wizard/blogWizard.jsx";
+import BlogPreview from "./preview/blogPreview.jsx";
 import "./preview/sectionThemes.css";
 import "./app.css";
 
@@ -22,16 +26,70 @@ const DEVICES = [
   { value: "mobile", label: "Mobile" },
 ];
 
+const GENERATORS = {
+  portfolio: {
+    title: "Portfolio",
+    subtitle: "Phase 1 — resumes & personal sites",
+    icon: "🖼️",
+  },
+  blog: { title: "Blog", subtitle: "Phase 2 — blogs & journals", icon: "✍️" },
+};
+
+function Launcher({ onSelect }) {
+  return (
+    <div className="launcher">
+      <h2 className="launcher-heading">What do you want to generate?</h2>
+      <p className="launcher-hint">
+        Pick a generator to get started. Your work is saved automatically.
+      </p>
+      <div className="launcher-grid">
+        {Object.entries(GENERATORS).map(([key, g]) => (
+          <button
+            key={key}
+            type="button"
+            className="launcher-card"
+            onClick={() => onSelect(key)}>
+            <span className="launcher-icon" aria-hidden="true">
+              {g.icon}
+            </span>
+            <span className="launcher-title">{g.title}</span>
+            <span className="launcher-sub">{g.subtitle}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
-  const [model, setModel] = usePersistedModel(defaultPortfolio);
+  const [screen, setScreen] = useState("home"); // 'home' | 'portfolio' | 'blog'
   const [device, setDevice] = useState("desktop");
+  const [portfolioModel, setPortfolioModel] = usePersistedModel(
+    defaultPortfolio,
+    STORAGE_KEY,
+  );
+  const [blogModel, setBlogModel] = usePersistedModel(
+    defaultBlog,
+    BLOG_STORAGE_KEY,
+  );
+
+  const isBlog = screen === "blog";
+  const active = isBlog ? "blog" : "portfolio";
 
   const reset = () => {
-    localStorage.removeItem(STORAGE_KEY);
-    setModel(defaultPortfolio);
+    if (isBlog) {
+      localStorage.removeItem(BLOG_STORAGE_KEY);
+      setBlogModel(defaultBlog);
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+      setPortfolioModel(defaultPortfolio);
+    }
   };
 
-  const loadSample = () => setModel(structuredClone(samplePortfolio));
+  const loadSample = () => {
+    if (isBlog) setBlogModel(structuredClone(sampleBlog));
+    else setPortfolioModel(structuredClone(samplePortfolio));
+  };
 
   return (
     <div className="app">
@@ -42,10 +100,21 @@ export default function App() {
           </span>
           <div className="app-title-text">
             <h1>Naytak App Generator</h1>
-            <p>Portfolio · Phase 1</p>
+            <p>
+              {screen === "home"
+                ? "Choose a generator"
+                : `${GENERATORS[active].title} · ${
+                    active === "blog" ? "Phase 2" : "Phase 1"
+                  }`}
+            </p>
           </div>
         </div>
         <div className="app-header-actions">
+          {screen !== "home" && (
+            <Button variant="ghost" size="sm" onClick={() => setScreen("home")}>
+              <IconHome size={16} /> Home
+            </Button>
+          )}
           <Button variant="light" size="sm" onClick={loadSample}>
             <IconSparkles size={16} /> Load sample
           </Button>
@@ -56,24 +125,41 @@ export default function App() {
       </header>
 
       <main className="app-main">
-        <aside className="app-wizard">
-          <PortfolioWizard model={model} setModel={setModel} />
-        </aside>
+        {screen === "home" ? (
+          <Launcher onSelect={setScreen} />
+        ) : (
+          <>
+            <aside className="app-wizard">
+              {isBlog ? (
+                <BlogWizard model={blogModel} setModel={setBlogModel} />
+              ) : (
+                <PortfolioWizard
+                  model={portfolioModel}
+                  setModel={setPortfolioModel}
+                />
+              )}
+            </aside>
 
-        <section className="app-preview" aria-label="Live preview">
-          <div className="preview-toolbar">
-            <span className="preview-label">Live preview</span>
-            <SegmentedControl
-              size="sm"
-              options={DEVICES}
-              value={device}
-              onChange={setDevice}
-            />
-          </div>
-          <div className={`preview-stage stage-${device}`}>
-            <PortfolioPreview key={device} model={model} />
-          </div>
-        </section>
+            <section className="app-preview" aria-label="Live preview">
+              <div className="preview-toolbar">
+                <span className="preview-label">Live preview</span>
+                <SegmentedControl
+                  size="sm"
+                  options={DEVICES}
+                  value={device}
+                  onChange={setDevice}
+                />
+              </div>
+              <div className={`preview-stage stage-${device}`}>
+                {isBlog ? (
+                  <BlogPreview key={device} model={blogModel} />
+                ) : (
+                  <PortfolioPreview key={device} model={portfolioModel} />
+                )}
+              </div>
+            </section>
+          </>
+        )}
       </main>
     </div>
   );

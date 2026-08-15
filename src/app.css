@@ -118,9 +118,69 @@ body {
   overflow-y: auto;
   padding: 24px;
 }
+/* Launcher (generator home) */
+.launcher {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 48px 24px;
+  text-align: center;
+}
+.launcher-heading {
+  font-size: 1.6rem;
+  margin: 0;
+}
+.launcher-hint {
+  color: var(--app-muted);
+  margin: 0 0 28px;
+}
+.launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 620px;
+  width: 100%;
+}
+.launcher-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 20px;
+  border: 1px solid var(--app-border);
+  border-radius: 16px;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+.launcher-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+  transform: translateY(-2px);
+}
+.launcher-icon {
+  font-size: 34px;
+}
+.launcher-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.launcher-sub {
+  font-size: 0.88rem;
+  color: var(--app-muted);
+}
+
 /* Device frames — apply to every template root so tablet/mobile views
    constrain the width and trigger each template's container queries. */
-.preview-stage.stage-tablet :is(.pf, .pfs, .pfsh, .pfmn) {
+.preview-stage.stage-tablet :is(.pf, .pfs, .pfsh, .pfmn, .bl, .blm, .bln, .bls, .blj, .blt) {
   max-width: 768px;
   margin: 0 auto;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
@@ -128,7 +188,7 @@ body {
   overflow: hidden;
   border: 1px solid var(--app-border);
 }
-.preview-stage.stage-mobile :is(.pf, .pfs, .pfsh, .pfmn) {
+.preview-stage.stage-mobile :is(.pf, .pfs, .pfsh, .pfmn, .bl, .blm, .bln, .bls, .blj, .blt) {
   max-width: 390px;
   margin: 0 auto;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
