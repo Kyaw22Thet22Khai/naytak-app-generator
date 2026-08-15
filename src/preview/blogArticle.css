@@ -1,0 +1,97 @@
+/* Shared blog post-page preview styles (used when previewing an individual post). */
+.ba {
+  --container: blog-article;
+  container-type: inline-size;
+  font-family: var(--pf-font);
+  color: var(--pf-text);
+  background: var(--pf-bg);
+  line-height: 1.75;
+  min-height: 100%;
+}
+.ba button {
+  font-family: inherit;
+}
+.ba-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--pf-border);
+  background: color-mix(in srgb, var(--pf-surface) 85%, transparent);
+  backdrop-filter: blur(8px);
+}
+.ba-back {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--pf-muted);
+  font-size: 0.9rem;
+}
+.ba-back:hover {
+  color: var(--pf-primary);
+}
+.ba-brand {
+  font-weight: 700;
+  color: var(--pf-text);
+}
+.ba-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+.ba-date {
+  display: block;
+  color: var(--pf-muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.ba-title {
+  margin: 8px 0 14px;
+  font-size: clamp(1.7rem, 6cqw, 2.4rem);
+  line-height: 1.25;
+}
+.ba-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.ba-tag {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pf-primary) 12%, transparent);
+  color: var(--pf-primary);
+  font-weight: 600;
+}
+.ba-cover {
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 4px 0 20px;
+}
+.ba-body {
+  font-size: 1.08rem;
+}
+.ba-body p {
+  margin: 0 0 18px;
+}
+.ba-footer {
+  text-align: center;
+  padding: 22px 16px;
+  border-top: 1px solid var(--pf-border);
+  color: var(--pf-muted);
+  font-size: 0.88rem;
+}
+@container (max-width: 560px) {
+  .ba-main {
+    padding: 20px 16px 40px;
+  }
+}

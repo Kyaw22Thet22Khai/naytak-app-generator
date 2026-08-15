@@ -6,19 +6,55 @@ import BlogJournal from "./templates/blogJournal.jsx";
 import BlogStudio from "./templates/blogStudio.jsx";
 
 /** Dispatcher: render the blog preview for the selected template. */
-export default function BlogPreview({ model }) {
+export default function BlogPreview({ model, postIndex, onSelectPost }) {
   switch (model.design.template) {
     case "magazine":
-      return <BlogMagazine model={model} />;
+      return (
+        <BlogMagazine
+          model={model}
+          postIndex={postIndex}
+          onSelectPost={onSelectPost}
+        />
+      );
     case "minimal":
-      return <BlogMinimal model={model} />;
+      return (
+        <BlogMinimal
+          model={model}
+          postIndex={postIndex}
+          onSelectPost={onSelectPost}
+        />
+      );
     case "sidebar":
-      return <BlogSidebar model={model} />;
+      return (
+        <BlogSidebar
+          model={model}
+          postIndex={postIndex}
+          onSelectPost={onSelectPost}
+        />
+      );
     case "journal":
-      return <BlogJournal model={model} />;
+      return (
+        <BlogJournal
+          model={model}
+          postIndex={postIndex}
+          onSelectPost={onSelectPost}
+        />
+      );
     case "studio":
-      return <BlogStudio model={model} />;
+      return (
+        <BlogStudio
+          model={model}
+          postIndex={postIndex}
+          onSelectPost={onSelectPost}
+        />
+      );
     default:
-      return <BlogClassic model={model} />;
+      return (
+        <BlogClassic
+          model={model}
+          postIndex={postIndex}
+          onSelectPost={onSelectPost}
+        />
+      );
   }
 }

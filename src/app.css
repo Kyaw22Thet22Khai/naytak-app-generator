@@ -181,7 +181,7 @@ body {
 /* Device frames — apply to every template root so tablet/mobile views
    constrain the width and trigger each template's container queries. */
 .preview-stage.stage-tablet
-  :is(.pf, .pfs, .pfsh, .pfmn, .bl, .blm, .bln, .bls, .blj, .blt) {
+  :is(.pf, .pfs, .pfsh, .pfmn, .bl, .blm, .bln, .bls, .blj, .blt, .ba) {
   max-width: 768px;
   margin: 0 auto;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
@@ -190,7 +190,7 @@ body {
   border: 1px solid var(--app-border);
 }
 .preview-stage.stage-mobile
-  :is(.pf, .pfs, .pfsh, .pfmn, .bl, .blm, .bln, .bls, .blj, .blt) {
+  :is(.pf, .pfs, .pfsh, .pfmn, .bl, .blm, .bln, .bls, .blj, .blt, .ba) {
   max-width: 390px;
   margin: 0 auto;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);

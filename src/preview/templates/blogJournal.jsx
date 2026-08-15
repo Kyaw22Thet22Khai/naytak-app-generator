@@ -1,14 +1,23 @@
 import { getBlogDesignTokens } from "../../model/blog.js";
 import { orderedPosts, formatDate } from "../blogShared.js";
-import { BlogBanner } from "../blogSharedUI.jsx";
+import { BlogArticle, BlogBanner } from "../blogSharedUI.jsx";
 import { SocialLinks } from "../shared.jsx";
 import "./blogJournal.css";
 
 /** Journal blog — numbered, timeline-style index. */
-export default function BlogJournal({ model }) {
+export default function BlogJournal({ model, postIndex, onSelectPost }) {
   const tokens = getBlogDesignTokens(model.design);
   const m = model.meta;
   const posts = orderedPosts(model);
+  if (postIndex != null) {
+    return (
+      <BlogArticle
+        model={model}
+        postIndex={postIndex}
+        onBack={() => onSelectPost?.(null)}
+      />
+    );
+  }
   return (
     <div className="blj" style={tokens}>
       <nav className="blj-topbar">
@@ -39,7 +48,12 @@ export default function BlogJournal({ model }) {
                 <time className="blj-date">
                   {formatDate(p.date) || "No date"}
                 </time>
-                <h2 className="blj-title">{p.title || "Untitled post"}</h2>
+                <button
+                  type="button"
+                  className="blj-title"
+                  onClick={() => onSelectPost?.(p.index)}>
+                  {p.title || "Untitled post"}
+                </button>
                 {p.excerpt && <p className="blj-excerpt">{p.excerpt}</p>}
                 {p.tags?.length > 0 && (
                   <div className="blj-tags">

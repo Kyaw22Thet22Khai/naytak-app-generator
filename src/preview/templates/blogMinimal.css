@@ -89,6 +89,16 @@
   font-size: 1.35rem;
   line-height: 1.3;
   color: var(--pf-text);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+}
+.bln-title:hover {
+  color: var(--pf-primary);
 }
 .bln-excerpt {
   color: var(--pf-muted);

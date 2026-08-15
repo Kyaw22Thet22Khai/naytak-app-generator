@@ -107,6 +107,16 @@
   font-size: clamp(1.3rem, 4cqw, 1.8rem);
   line-height: 1.15;
   color: var(--pf-text);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+}
+.blt-title:hover {
+  color: var(--pf-primary);
 }
 .blt-excerpt {
   color: var(--pf-muted);

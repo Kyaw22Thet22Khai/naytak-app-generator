@@ -117,6 +117,16 @@
   margin: 0 0 6px;
   font-size: 1.3rem;
   color: var(--pf-text);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+}
+.blj-title:hover {
+  color: var(--pf-primary);
 }
 .blj-excerpt {
   color: var(--pf-muted);

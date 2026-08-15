@@ -76,6 +76,16 @@
   margin: 0 0 6px;
   font-size: 1.2rem;
   color: var(--pf-text);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+}
+.bls-title:hover {
+  color: var(--pf-primary);
 }
 .bls-excerpt {
   color: var(--pf-muted);

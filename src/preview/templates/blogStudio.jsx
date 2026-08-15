@@ -1,14 +1,23 @@
 import { getBlogDesignTokens } from "../../model/blog.js";
 import { orderedPosts, formatDate } from "../blogShared.js";
-import { BlogBanner, BlogCover } from "../blogSharedUI.jsx";
+import { BlogArticle, BlogBanner, BlogCover } from "../blogSharedUI.jsx";
 import { SocialLinks } from "../shared.jsx";
 import "./blogStudio.css";
 
 /** Studio blog — bold editorial style with large cover images. */
-export default function BlogStudio({ model }) {
+export default function BlogStudio({ model, postIndex, onSelectPost }) {
   const tokens = getBlogDesignTokens(model.design);
   const m = model.meta;
   const posts = orderedPosts(model);
+  if (postIndex != null) {
+    return (
+      <BlogArticle
+        model={model}
+        postIndex={postIndex}
+        onBack={() => onSelectPost?.(null)}
+      />
+    );
+  }
   return (
     <div className="blt" style={tokens}>
       <nav className="blt-topbar">
@@ -40,7 +49,12 @@ export default function BlogStudio({ model }) {
               <time className="blt-date">
                 {formatDate(p.date) || "No date"}
               </time>
-              <h2 className="blt-title">{p.title || "Untitled post"}</h2>
+              <button
+                type="button"
+                className="blt-title"
+                onClick={() => onSelectPost?.(p.index)}>
+                {p.title || "Untitled post"}
+              </button>
               {p.excerpt && <p className="blt-excerpt">{p.excerpt}</p>}
               {p.tags?.length > 0 && (
                 <div className="blt-tags">

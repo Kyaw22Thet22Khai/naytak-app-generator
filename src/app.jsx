@@ -64,6 +64,7 @@ function Launcher({ onSelect }) {
 export default function App() {
   const [screen, setScreen] = useState("home"); // 'home' | 'portfolio' | 'blog'
   const [device, setDevice] = useState("desktop");
+  const [blogPost, setBlogPost] = useState(null); // index of previewed post, or null
   const [portfolioModel, setPortfolioModel] = usePersistedModel(
     defaultPortfolio,
     STORAGE_KEY,
@@ -76,7 +77,18 @@ export default function App() {
   const isBlog = screen === "blog";
   const active = isBlog ? "blog" : "portfolio";
 
+  const goHome = () => {
+    setBlogPost(null);
+    setScreen("home");
+  };
+
+  const openGenerator = (key) => {
+    setBlogPost(null);
+    setScreen(key);
+  };
+
   const reset = () => {
+    setBlogPost(null);
     if (isBlog) {
       localStorage.removeItem(BLOG_STORAGE_KEY);
       setBlogModel(defaultBlog);
@@ -87,6 +99,7 @@ export default function App() {
   };
 
   const loadSample = () => {
+    setBlogPost(null);
     if (isBlog) setBlogModel(structuredClone(sampleBlog));
     else setPortfolioModel(structuredClone(samplePortfolio));
   };
@@ -112,10 +125,7 @@ export default function App() {
         <div className="app-header-actions">
           {screen !== "home" && (
             <>
-              <Button
-                variant="light"
-                size="sm"
-                onClick={() => setScreen("home")}>
+              <Button variant="light" size="sm" onClick={goHome}>
                 <IconHome size={16} /> Home
               </Button>
               <Button variant="light" size="sm" onClick={loadSample}>
@@ -131,7 +141,7 @@ export default function App() {
 
       <main className="app-main">
         {screen === "home" ? (
-          <Launcher onSelect={setScreen} />
+          <Launcher onSelect={openGenerator} />
         ) : (
           <>
             <aside className="app-wizard">
@@ -157,7 +167,12 @@ export default function App() {
               </div>
               <div className={`preview-stage stage-${device}`}>
                 {isBlog ? (
-                  <BlogPreview key={device} model={blogModel} />
+                  <BlogPreview
+                    key={device}
+                    model={blogModel}
+                    postIndex={blogPost}
+                    onSelectPost={setBlogPost}
+                  />
                 ) : (
                   <PortfolioPreview key={device} model={portfolioModel} />
                 )}

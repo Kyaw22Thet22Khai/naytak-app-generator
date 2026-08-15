@@ -1,15 +1,24 @@
 import { getBlogDesignTokens } from "../../model/blog.js";
 import { orderedPosts, formatDate } from "../blogShared.js";
-import { BlogBanner, BlogCover } from "../blogSharedUI.jsx";
+import { BlogArticle, BlogBanner, BlogCover } from "../blogSharedUI.jsx";
 import { SocialLinks } from "../shared.jsx";
 import "./blogMagazine.css";
 
 /** Magazine blog — featured hero post + image-led grid. */
-export default function BlogMagazine({ model }) {
+export default function BlogMagazine({ model, postIndex, onSelectPost }) {
   const tokens = getBlogDesignTokens(model.design);
   const m = model.meta;
   const posts = orderedPosts(model);
   const [hero, ...rest] = posts;
+  if (postIndex != null) {
+    return (
+      <BlogArticle
+        model={model}
+        postIndex={postIndex}
+        onBack={() => onSelectPost?.(null)}
+      />
+    );
+  }
   return (
     <div className="blm" style={tokens}>
       <nav className="blm-topbar">
@@ -38,9 +47,12 @@ export default function BlogMagazine({ model }) {
               <time className="blm-date">
                 {formatDate(hero.date) || "No date"}
               </time>
-              <h2 className="blm-hero-title">
+              <button
+                type="button"
+                className="blm-hero-title"
+                onClick={() => onSelectPost?.(hero.index)}>
                 {hero.title || "Untitled post"}
-              </h2>
+              </button>
               {hero.excerpt && (
                 <p className="blm-hero-excerpt">{hero.excerpt}</p>
               )}
@@ -69,9 +81,12 @@ export default function BlogMagazine({ model }) {
                   <time className="blm-date">
                     {formatDate(p.date) || "No date"}
                   </time>
-                  <h3 className="blm-card-title">
+                  <button
+                    type="button"
+                    className="blm-card-title"
+                    onClick={() => onSelectPost?.(p.index)}>
                     {p.title || "Untitled post"}
-                  </h3>
+                  </button>
                   {p.excerpt && <p className="blm-card-excerpt">{p.excerpt}</p>}
                   {p.tags?.length > 0 && (
                     <div className="blm-tags">

@@ -20,7 +20,9 @@ export function postSlug(post, i) {
   return s || `post-${i + 1}`;
 }
 
-/** Posts sorted newest-first with slugs attached. */
+/** Posts sorted newest-first with slugs and original indexes attached. */
 export function orderedPosts(model) {
-  return model.posts.map((p, i) => ({ ...p, slug: postSlug(p, i) })).reverse();
+  return model.posts
+    .map((p, i) => ({ ...p, slug: postSlug(p, i), index: i }))
+    .reverse();
 }

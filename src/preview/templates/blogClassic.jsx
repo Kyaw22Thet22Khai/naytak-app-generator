@@ -1,14 +1,23 @@
 import { getBlogDesignTokens } from "../../model/blog.js";
 import { orderedPosts, formatDate } from "../blogShared.js";
-import { BlogBanner } from "../blogSharedUI.jsx";
+import { BlogArticle, BlogBanner } from "../blogSharedUI.jsx";
 import { SocialLinks } from "../shared.jsx";
 import "./blogClassic.css";
 
 /** Classic blog — centered masthead + single-column post list. */
-export default function BlogClassic({ model }) {
+export default function BlogClassic({ model, postIndex, onSelectPost }) {
   const tokens = getBlogDesignTokens(model.design);
   const m = model.meta;
   const posts = orderedPosts(model);
+  if (postIndex != null) {
+    return (
+      <BlogArticle
+        model={model}
+        postIndex={postIndex}
+        onBack={() => onSelectPost?.(null)}
+      />
+    );
+  }
   return (
     <div className="bl" style={tokens}>
       <nav className="bl-topbar">
@@ -41,7 +50,12 @@ export default function BlogClassic({ model }) {
                 />
               ) : null}
               <time className="bl-date">{formatDate(p.date) || "No date"}</time>
-              <h2 className="bl-post-title">{p.title || "Untitled post"}</h2>
+              <button
+                type="button"
+                className="bl-post-title"
+                onClick={() => onSelectPost?.(p.index)}>
+                {p.title || "Untitled post"}
+              </button>
               {p.excerpt && <p className="bl-excerpt">{p.excerpt}</p>}
               {p.tags?.length > 0 && (
                 <div className="bl-tags">

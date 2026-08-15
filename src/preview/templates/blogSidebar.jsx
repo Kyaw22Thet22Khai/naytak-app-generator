@@ -1,6 +1,6 @@
 import { getBlogDesignTokens } from "../../model/blog.js";
 import { orderedPosts, formatDate } from "../blogShared.js";
-import { BlogBanner } from "../blogSharedUI.jsx";
+import { BlogArticle, BlogBanner } from "../blogSharedUI.jsx";
 import { SocialLinks } from "../shared.jsx";
 import "./blogSidebar.css";
 
@@ -15,11 +15,20 @@ function initials(name) {
 }
 
 /** Sidebar blog — content column + sticky author sidebar. */
-export default function BlogSidebar({ model }) {
+export default function BlogSidebar({ model, postIndex, onSelectPost }) {
   const tokens = getBlogDesignTokens(model.design);
   const m = model.meta;
   const posts = orderedPosts(model);
   const avatarSrc = m.avatarDataUrl || m.avatarUrl;
+  if (postIndex != null) {
+    return (
+      <BlogArticle
+        model={model}
+        postIndex={postIndex}
+        onBack={() => onSelectPost?.(null)}
+      />
+    );
+  }
   return (
     <div className="bls" style={tokens}>
       <nav className="bls-topbar">
@@ -47,7 +56,12 @@ export default function BlogSidebar({ model }) {
                 <time className="bls-date">
                   {formatDate(p.date) || "No date"}
                 </time>
-                <h2 className="bls-title">{p.title || "Untitled post"}</h2>
+                <button
+                  type="button"
+                  className="bls-title"
+                  onClick={() => onSelectPost?.(p.index)}>
+                  {p.title || "Untitled post"}
+                </button>
                 {p.excerpt && <p className="bls-excerpt">{p.excerpt}</p>}
                 {p.tags?.length > 0 && (
                   <div className="bls-tags">

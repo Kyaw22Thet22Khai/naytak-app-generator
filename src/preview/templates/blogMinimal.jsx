@@ -1,14 +1,23 @@
 import { getBlogDesignTokens } from "../../model/blog.js";
 import { orderedPosts, formatDate } from "../blogShared.js";
-import { BlogBanner } from "../blogSharedUI.jsx";
+import { BlogArticle, BlogBanner } from "../blogSharedUI.jsx";
 import { SocialLinks } from "../shared.jsx";
 import "./blogMinimal.css";
 
 /** Minimal blog — typography-first, generous whitespace. */
-export default function BlogMinimal({ model }) {
+export default function BlogMinimal({ model, postIndex, onSelectPost }) {
   const tokens = getBlogDesignTokens(model.design);
   const m = model.meta;
   const posts = orderedPosts(model);
+  if (postIndex != null) {
+    return (
+      <BlogArticle
+        model={model}
+        postIndex={postIndex}
+        onBack={() => onSelectPost?.(null)}
+      />
+    );
+  }
   return (
     <div className="bln" style={tokens}>
       <nav className="bln-topbar">
@@ -35,7 +44,12 @@ export default function BlogMinimal({ model }) {
                 {p.tags?.join(" · ") || "note"}
               </span>
             </div>
-            <h2 className="bln-title">{p.title || "Untitled post"}</h2>
+            <button
+              type="button"
+              className="bln-title"
+              onClick={() => onSelectPost?.(p.index)}>
+              {p.title || "Untitled post"}
+            </button>
             {p.excerpt && <p className="bln-excerpt">{p.excerpt}</p>}
           </article>
         ))}
