@@ -276,7 +276,7 @@ export default function ClassicTemplate({ model }) {
 
       <footer className="pf-footer">
         © {new Date().getFullYear()} {profile.name || "Portfolio"}. Built with
-        Naytak App Generator.
+        Naytak Generator.
       </footer>
     </div>
   );

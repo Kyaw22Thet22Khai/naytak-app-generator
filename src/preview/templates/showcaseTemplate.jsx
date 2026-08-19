@@ -239,7 +239,7 @@ export default function ShowcaseTemplate({ model }) {
 
       <footer className="pfsh-footer">
         © {new Date().getFullYear()} {profile.name || "Portfolio"}. Built with
-        Naytak App Generator.
+        Naytak Generator.
       </footer>
     </div>
   );

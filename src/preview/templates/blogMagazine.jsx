@@ -106,7 +106,7 @@ export default function BlogMagazine({ model, postIndex, onSelectPost }) {
       </main>
       <footer className="blm-footer">
         © {new Date().getFullYear()} {m.author || m.title || "Blog"}. Built with
-        Naytak App Generator.
+        Naytak Generator.
       </footer>
     </div>
   );

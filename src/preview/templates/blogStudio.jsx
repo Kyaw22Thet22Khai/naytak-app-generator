@@ -71,7 +71,7 @@ export default function BlogStudio({ model, postIndex, onSelectPost }) {
       </main>
       <footer className="blt-footer">
         © {new Date().getFullYear()} {m.author || m.title || "Blog"}. Built with
-        Naytak App Generator.
+        Naytak Generator.
       </footer>
     </div>
   );

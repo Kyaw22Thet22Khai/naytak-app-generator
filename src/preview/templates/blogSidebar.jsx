@@ -97,7 +97,7 @@ export default function BlogSidebar({ model, postIndex, onSelectPost }) {
       </div>
       <footer className="bls-footer">
         © {new Date().getFullYear()} {m.author || m.title || "Blog"}. Built with
-        Naytak App Generator.
+        Naytak Generator.
       </footer>
     </div>
   );

@@ -765,7 +765,7 @@ a{color:var(--primary);text-decoration:none}.icon{width:18px;height:18px;display
 function footer(model) {
   return `<footer class="footer">© ${new Date().getFullYear()} ${esc(
     model.meta.author || model.meta.title || "Blog",
-  )}. Built with Naytak App Generator.</footer>`;
+  )}. Built with Naytak Generator.</footer>`;
 }
 
 const RENDERERS = {
@@ -792,7 +792,7 @@ export function generateBlogSite(model = defaultBlog) {
   });
   files["README.md"] = `# ${model.meta.title || "Blog"}
 
-A blog generated with [Naytak App Generator](https://example.com).
+A blog generated with [Naytak Generator](https://example.com).
 
 ## Run it
 

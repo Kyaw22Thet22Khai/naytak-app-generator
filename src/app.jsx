@@ -12,11 +12,17 @@ import {
   STORAGE_KEY,
 } from "./model/portfolio.js";
 import { defaultBlog, sampleBlog, BLOG_STORAGE_KEY } from "./model/blog.js";
+import {
+  defaultWebsite,
+  sampleWebsite,
+  WEBSITE_STORAGE_KEY,
+} from "./model/website.js";
 import { usePersistedModel } from "./persist/usePersistedModel.js";
 import PortfolioWizard from "./wizard/portfolioWizard.jsx";
 import PortfolioPreview from "./preview/portfolioPreview.jsx";
 import BlogWizard from "./wizard/blogWizard.jsx";
 import BlogPreview from "./preview/blogPreview.jsx";
+import WebsiteEditor from "./editor/websiteEditor.jsx";
 import "./preview/sectionThemes.css";
 import "./app.css";
 
@@ -32,7 +38,16 @@ const GENERATORS = {
     subtitle: "Resumes & personal sites",
     icon: "🖼️",
   },
-  blog: { title: "Blog", subtitle: "Blogs & journals", icon: "✍️" },
+  blog: {
+    title: "Blog",
+    subtitle: "Blogs & journals",
+    icon: "✍️",
+  },
+  website: {
+    title: "Website",
+    subtitle: "Freeform drag & drop sites",
+    icon: "🌐",
+  },
 };
 
 function Launcher({ onSelect }) {
@@ -62,7 +77,7 @@ function Launcher({ onSelect }) {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState("home"); // 'home' | 'portfolio' | 'blog'
+  const [screen, setScreen] = useState("home"); // 'home' | 'portfolio' | 'blog' | 'website'
   const [device, setDevice] = useState("desktop");
   const [blogPost, setBlogPost] = useState(null); // index of previewed post, or null
   const [portfolioModel, setPortfolioModel] = usePersistedModel(
@@ -73,9 +88,14 @@ export default function App() {
     defaultBlog,
     BLOG_STORAGE_KEY,
   );
+  const [websiteModel, setWebsiteModel] = usePersistedModel(
+    defaultWebsite,
+    WEBSITE_STORAGE_KEY,
+  );
 
   const isBlog = screen === "blog";
-  const active = isBlog ? "blog" : "portfolio";
+  const isWebsite = screen === "website";
+  const active = screen === "home" ? "portfolio" : screen;
 
   const goHome = () => {
     setBlogPost(null);
@@ -92,6 +112,9 @@ export default function App() {
     if (isBlog) {
       localStorage.removeItem(BLOG_STORAGE_KEY);
       setBlogModel(defaultBlog);
+    } else if (isWebsite) {
+      localStorage.removeItem(WEBSITE_STORAGE_KEY);
+      setWebsiteModel(defaultWebsite);
     } else {
       localStorage.removeItem(STORAGE_KEY);
       setPortfolioModel(defaultPortfolio);
@@ -101,6 +124,7 @@ export default function App() {
   const loadSample = () => {
     setBlogPost(null);
     if (isBlog) setBlogModel(structuredClone(sampleBlog));
+    else if (isWebsite) setWebsiteModel(structuredClone(sampleWebsite));
     else setPortfolioModel(structuredClone(samplePortfolio));
   };
 
@@ -112,13 +136,11 @@ export default function App() {
             N
           </span>
           <div className="app-title-text">
-            <h1>Naytak App Generator</h1>
+            <h1>Naytak Generator</h1>
             <p>
               {screen === "home"
                 ? "Choose a generator"
-                : `${GENERATORS[active].title} · ${
-                    active === "blog" ? "Phase 2" : "Phase 1"
-                  }`}
+                : GENERATORS[active].title}
             </p>
           </div>
         </div>
@@ -139,9 +161,11 @@ export default function App() {
         </div>
       </header>
 
-      <main className="app-main">
+      <main className={`app-main${isWebsite ? " app-main--editor" : ""}`}>
         {screen === "home" ? (
           <Launcher onSelect={openGenerator} />
+        ) : isWebsite ? (
+          <WebsiteEditor model={websiteModel} setModel={setWebsiteModel} />
         ) : (
           <>
             <aside className="app-wizard">

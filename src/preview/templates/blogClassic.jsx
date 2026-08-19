@@ -72,7 +72,7 @@ export default function BlogClassic({ model, postIndex, onSelectPost }) {
       </main>
       <footer className="bl-footer">
         © {new Date().getFullYear()} {m.author || m.title || "Blog"}. Built with
-        Naytak App Generator.
+        Naytak Generator.
       </footer>
     </div>
   );

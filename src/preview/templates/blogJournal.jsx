@@ -71,7 +71,7 @@ export default function BlogJournal({ model, postIndex, onSelectPost }) {
       </main>
       <footer className="blj-footer">
         © {new Date().getFullYear()} {m.author || m.title || "Blog"}. Built with
-        Naytak App Generator.
+        Naytak Generator.
       </footer>
     </div>
   );

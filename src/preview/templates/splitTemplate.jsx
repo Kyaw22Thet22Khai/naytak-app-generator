@@ -216,7 +216,7 @@ export default function SplitTemplate({ model }) {
 
       <footer className="pfs-footer">
         © {new Date().getFullYear()} {profile.name || "Portfolio"}. Built with
-        Naytak App Generator.
+        Naytak Generator.
       </footer>
     </div>
   );

@@ -227,7 +227,7 @@ function renderBody(model) {
       </div></section>`
     : "";
 
-  const footer = `<footer class="footer">© ${new Date().getFullYear()} ${esc(profile.name || "Portfolio")}. Built with Naytak App Generator.</footer>`;
+  const footer = `<footer class="footer">© ${new Date().getFullYear()} ${esc(profile.name || "Portfolio")}. Built with Naytak Generator.</footer>`;
 
   return `${nav}${hero}${about}${skills}${projects}${experience}${education}${contact}${footer}`;
 }
@@ -472,7 +472,7 @@ ${body}
 
   const readme = `# ${model.profile.name || "Portfolio"}
 
-A personal portfolio generated with [Naytak App Generator](https://example.com).
+A personal portfolio generated with [Naytak Generator](https://example.com).
 
 ## Run it
 
@@ -656,7 +656,7 @@ function renderSplitBody(model) {
 
   const footer = `<footer class="pfs-footer">© ${new Date().getFullYear()} ${esc(
     profile.name || "Portfolio",
-  )}. Built with Naytak App Generator.</footer>`;
+  )}. Built with Naytak Generator.</footer>`;
 
   return `${bannerHtml(
     profile,
@@ -887,7 +887,7 @@ function renderShowcaseBody(model) {
 
   const footer = `<footer class="pfsh-footer">© ${new Date().getFullYear()} ${esc(
     profile.name || "Portfolio",
-  )}. Built with Naytak App Generator.</footer>`;
+  )}. Built with Naytak Generator.</footer>`;
 
   return `${nav}${hero}<main class="pfsh-main">${main}</main>${footer}`;
 }

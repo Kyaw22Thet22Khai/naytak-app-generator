@@ -68,7 +68,7 @@ export function BlogArticle({ model, postIndex, onBack }) {
       </main>
       <footer className="ba-footer">
         © {new Date().getFullYear()} {m.author || m.title || "Blog"}. Built with
-        Naytak App Generator.
+        Naytak Generator.
       </footer>
     </div>
   );
