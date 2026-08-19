@@ -60,7 +60,7 @@ body {
   place-items: center;
   font-weight: 800;
   color: #fff;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  background: linear-gradient(135deg, var(--app-accent), var(--app-accent-2));
 }
 .app-title h1 {
   font-size: 16px;
@@ -157,7 +157,7 @@ body {
   padding: 32px 20px;
   border: 1px solid var(--app-border);
   border-radius: 16px;
-  background: #fff;
+  background: var(--app-surface);
   cursor: pointer;
   font-family: inherit;
   text-align: center;
@@ -167,8 +167,8 @@ body {
     transform 0.15s ease;
 }
 .launcher-card:hover {
-  border-color: #2563eb;
-  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+  border-color: var(--app-accent);
+  box-shadow: 0 10px 30px var(--app-accent-soft);
   transform: translateY(-2px);
 }
 .launcher-icon {
@@ -186,7 +186,21 @@ body {
 /* Device frames — apply to every template root so tablet/mobile views
    constrain the width and trigger each template's container queries. */
 .preview-stage.stage-tablet
-  :is(.pf, .pfs, .pfsh, .pfmn, .bl, .blm, .bln, .bls, .blj, .blt, .ba) {
+  :is(
+    .pf,
+    .pfs,
+    .pfsh,
+    .pfmn,
+    .bl,
+    .blm,
+    .bln,
+    .bls,
+    .blj,
+    .blt,
+    .ba,
+    .ln,
+    .dc
+  ) {
   max-width: 768px;
   margin: 0 auto;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
@@ -195,7 +209,21 @@ body {
   border: 1px solid var(--app-border);
 }
 .preview-stage.stage-mobile
-  :is(.pf, .pfs, .pfsh, .pfmn, .bl, .blm, .bln, .bls, .blj, .blt, .ba) {
+  :is(
+    .pf,
+    .pfs,
+    .pfsh,
+    .pfmn,
+    .bl,
+    .blm,
+    .bln,
+    .bls,
+    .blj,
+    .blt,
+    .ba,
+    .ln,
+    .dc
+  ) {
   max-width: 390px;
   margin: 0 auto;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
@@ -340,8 +368,8 @@ body {
   font-size: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(37, 99, 235, 0.1);
-  color: #2563eb;
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
   font-weight: 600;
 }
 .wz-tag button {
@@ -464,7 +492,7 @@ body {
   padding: 10px;
   border: 1px solid var(--app-border);
   border-radius: 10px;
-  background: #fff;
+  background: var(--app-surface);
 }
 .sec-theme-label {
   font-size: 13px;
@@ -503,7 +531,7 @@ body {
   padding: 10px;
   border: 1px solid var(--app-border);
   border-radius: 12px;
-  background: #fafbfc;
+  background: var(--app-surface-2);
 }
 .img-upload-preview img {
   width: 64px;
@@ -532,8 +560,8 @@ body {
     color 0.15s ease;
 }
 .img-upload-drop:hover {
-  border-color: #2563eb;
-  color: #2563eb;
+  border-color: var(--app-accent);
+  color: var(--app-accent);
 }
 
 /* Theme step — visual theme picker (grouped by layout) */
@@ -572,11 +600,11 @@ body {
     box-shadow 0.15s ease;
 }
 .theme-card:hover {
-  border-color: #2563eb;
+  border-color: var(--app-accent);
 }
 .theme-card.selected {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 3px var(--app-accent-soft);
 }
 .theme-swatch {
   height: 44px;
@@ -615,7 +643,7 @@ body {
   height: 420px;
   border: 1px solid var(--app-border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--app-surface);
 }
 
 @media (max-width: 1240px) {
@@ -677,11 +705,19 @@ body {
    UI polish — shared shell, launcher, and Phase 1 & 2 wizards
    ──────────────────────────────────────────────────────────────── */
 :root {
-  --app-bg: #f2f5fa;
+  --app-bg: #fbf6f1;
   --app-surface: #ffffff;
-  --app-border: #e3e8f1;
-  --app-text: #0f172a;
-  --app-muted: #5b6b83;
+  --app-surface-2: #fff7ed;
+  --app-border: #f1e5d8;
+  --app-text: #2b2320;
+  --app-muted: #8b7d72;
+  --app-accent: #f97316;
+  --app-accent-2: #f43f5e;
+  --app-accent-dark: #ea580c;
+  --app-accent-2-dark: #e11d48;
+  --app-accent-soft: rgba(249, 115, 22, 0.12);
+  --app-accent-soft-2: rgba(244, 63, 94, 0.12);
+  --app-accent-glow: rgba(249, 115, 22, 0.35);
   --app-shadow-sm:
     0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
   --app-shadow-md: 0 4px 14px rgba(16, 24, 40, 0.08);
@@ -689,7 +725,7 @@ body {
 }
 
 ::selection {
-  background: rgba(37, 99, 235, 0.2);
+  background: var(--app-accent-soft);
 }
 
 /* Header — subtle glass */
@@ -700,11 +736,15 @@ body {
   box-shadow: 0 1px 0 var(--app-border);
 }
 .app-logo {
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  background: linear-gradient(135deg, var(--app-accent), var(--app-accent-2));
+  box-shadow: 0 4px 12px var(--app-accent-glow);
 }
 .app-title h1 {
-  background: linear-gradient(120deg, #1d4ed8, #6d28d9);
+  background: linear-gradient(
+    120deg,
+    var(--app-accent-dark),
+    var(--app-accent-2-dark)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -718,12 +758,12 @@ body {
   background:
     radial-gradient(
       900px 420px at 15% -10%,
-      rgba(37, 99, 235, 0.14),
+      var(--app-accent-soft),
       transparent 60%
     ),
     radial-gradient(
       900px 420px at 90% 0%,
-      rgba(124, 58, 237, 0.12),
+      var(--app-accent-soft-2),
       transparent 60%
     );
 }
@@ -731,7 +771,7 @@ body {
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  background: linear-gradient(120deg, #0f172a, #4f46e5);
+  background: linear-gradient(120deg, var(--app-text), var(--app-accent-dark));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -750,7 +790,7 @@ body {
 .launcher-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--app-shadow-lg);
-  border-color: rgba(37, 99, 235, 0.35);
+  border-color: var(--app-accent-glow);
 }
 .launcher-icon {
   display: grid;
@@ -759,8 +799,12 @@ body {
   height: 64px;
   border-radius: 18px;
   font-size: 30px;
-  background: linear-gradient(135deg, #eef4ff, #f3edff);
-  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.12);
+  background: linear-gradient(
+    135deg,
+    var(--app-accent-soft),
+    var(--app-accent-soft-2)
+  );
+  box-shadow: inset 0 0 0 1px var(--app-accent-soft);
 }
 .launcher-title {
   font-size: 1.2rem;
@@ -768,7 +812,11 @@ body {
 
 /* Wizard shell */
 .app-wizard {
-  background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+  background: linear-gradient(
+    180deg,
+    var(--app-surface) 0%,
+    var(--app-surface-2) 100%
+  );
 }
 .wz-heading {
   font-size: 17px;
@@ -779,12 +827,12 @@ body {
   line-height: 1.55;
 }
 .wz-label {
-  color: #1f2937;
+  color: var(--app-text);
 }
 
 /* List rows */
 .wz-list-row {
-  background: #ffffff;
+  background: var(--app-surface);
   box-shadow: var(--app-shadow-sm);
   border-radius: 12px;
   transition:
@@ -797,24 +845,24 @@ body {
 .wz-tag {
   background: linear-gradient(
     120deg,
-    rgba(37, 99, 235, 0.12),
-    rgba(124, 58, 237, 0.12)
+    var(--app-accent-soft),
+    var(--app-accent-soft-2)
   );
 }
 
 /* Image upload drop zone */
 .img-upload-drop {
   border-radius: 14px;
-  background: linear-gradient(180deg, #ffffff, #f6f8fc);
+  background: linear-gradient(180deg, var(--app-surface), var(--app-surface-2));
   transition:
     border-color 0.15s ease,
     color 0.15s ease,
     box-shadow 0.15s ease;
 }
 .img-upload-drop:hover {
-  border-color: #2563eb;
-  color: #2563eb;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+  border-color: var(--app-accent);
+  color: var(--app-accent);
+  box-shadow: 0 0 0 4px var(--app-accent-soft);
 }
 
 /* Theme cards */
@@ -832,11 +880,15 @@ body {
 /* Stat cards */
 .stat-card {
   border-radius: 14px;
-  background: linear-gradient(160deg, #ffffff, #f5f7ff);
+  background: linear-gradient(
+    160deg,
+    var(--app-surface),
+    color-mix(in srgb, var(--app-accent) 6%, var(--app-surface-2))
+  );
   box-shadow: var(--app-shadow-sm);
 }
 .stat-value {
-  background: linear-gradient(120deg, #2563eb, #7c3aed);
+  background: linear-gradient(120deg, var(--app-accent), var(--app-accent-2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -870,16 +922,359 @@ body {
   background:
     radial-gradient(
       900px 400px at 50% -10%,
-      rgba(37, 99, 235, 0.06),
+      var(--app-accent-soft),
       transparent 60%
     ),
     var(--app-bg);
 }
 .preview-stage.stage-tablet
-  :is(.pf, .pfs, .pfsh, .pfmn, .bl, .blm, .bln, .bls, .blj, .blt, .ba),
+  :is(
+    .pf,
+    .pfs,
+    .pfsh,
+    .pfmn,
+    .bl,
+    .blm,
+    .bln,
+    .bls,
+    .blj,
+    .blt,
+    .ba,
+    .ln,
+    .dc
+  ),
 .preview-stage.stage-mobile
-  :is(.pf, .pfs, .pfsh, .pfmn, .bl, .blm, .bln, .bls, .blj, .blt, .ba) {
+  :is(
+    .pf,
+    .pfs,
+    .pfsh,
+    .pfmn,
+    .bl,
+    .blm,
+    .bln,
+    .bls,
+    .blj,
+    .blt,
+    .ba,
+    .ln,
+    .dc
+  ) {
   border-radius: 18px;
   border: 1px solid rgba(16, 24, 40, 0.08);
   box-shadow: 0 24px 60px rgba(16, 24, 40, 0.16);
+}
+
+/* ── Dark theme ────────────────────────────────────────────────
+   ThemeProvider writes data-naytak-theme + --naytak-* on <html>. */
+html[data-naytak-theme="dark"] {
+  --app-bg: #0b1220;
+  --app-surface: #111a2c;
+  --app-surface-2: #16213a;
+  --app-border: #263450;
+  --app-text: #e6ecf5;
+  --app-muted: #94a3b8;
+  --app-accent: #fb923c;
+  --app-accent-2: #fb7185;
+  --app-accent-dark: #fdba74;
+  --app-accent-2-dark: #fda4af;
+  --app-accent-soft: rgba(251, 146, 60, 0.14);
+  --app-accent-soft-2: rgba(251, 113, 133, 0.14);
+  --app-accent-glow: rgba(251, 146, 60, 0.45);
+  --app-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --app-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --app-shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+html[data-naytak-theme="dark"] .app-header,
+html[data-naytak-theme="dark"] .preview-toolbar {
+  background: rgba(15, 23, 42, 0.85);
+}
+html[data-naytak-theme="dark"] .launcher-icon {
+  box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.25);
+}
+
+/* Theme toggle in the header */
+.app-header-actions .theme-toggle {
+  border-radius: 10px;
+}
+
+/* ── Friendly style — warmer, softer & rounder ────────────────── */
+.app-header,
+.preview-toolbar {
+  background: rgba(255, 252, 249, 0.88);
+}
+.app .btn-primary {
+  border-radius: 12px;
+}
+.app-logo {
+  border-radius: 12px;
+}
+.launcher-card {
+  border-radius: 24px;
+}
+.launcher-icon {
+  border-radius: 22px;
+}
+.app-header-actions .btn,
+.wizard-footer .btn {
+  border-radius: 12px;
+}
+.wz-list-row,
+.sec-theme-row,
+.img-upload-drop,
+.img-upload-preview,
+.theme-card,
+.stat-card,
+.export-frame {
+  border-radius: 16px;
+}
+.wz-tag {
+  border-radius: 999px;
+}
+.swatch {
+  border-radius: 12px;
+}
+.theme-swatch {
+  border-radius: 14px 14px 0 0;
+}
+.preview-stage.stage-tablet
+  :is(
+    .pf,
+    .pfs,
+    .pfsh,
+    .pfmn,
+    .bl,
+    .blm,
+    .bln,
+    .bls,
+    .blj,
+    .blt,
+    .ba,
+    .ln,
+    .dc
+  ),
+.preview-stage.stage-mobile
+  :is(
+    .pf,
+    .pfs,
+    .pfsh,
+    .pfmn,
+    .bl,
+    .blm,
+    .bln,
+    .bls,
+    .blj,
+    .blt,
+    .ba,
+    .ln,
+    .dc
+  ) {
+  border-radius: 22px;
+}
+
+/* ── Landing (Phase 4) — theme step template cards ───────────── */
+.ln-tmpl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.ln-tmpl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 10px;
+  border: 2px solid var(--app-border);
+  background: var(--app-surface);
+  border-radius: 16px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--app-text);
+  transition:
+    border-color 0.15s,
+    transform 0.12s,
+    box-shadow 0.15s;
+}
+.ln-tmpl-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--app-accent);
+  box-shadow: var(--app-shadow-md);
+}
+.ln-tmpl-card.active {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 3px var(--app-accent-soft);
+}
+.ln-tmpl-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--app-border);
+  padding: 8%;
+}
+.ln-tmpl-art.is-dark {
+  background: #0b1220;
+}
+.ln-tmpl-art .lt-bar {
+  display: block;
+  height: 5px;
+  width: 34%;
+  border-radius: 99px;
+  background: var(--tmpl-primary, #f97316);
+}
+.ln-tmpl-art .lt-hero {
+  display: block;
+  margin-top: 12%;
+  height: 26%;
+  width: 70%;
+  border-radius: 6px;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--tmpl-primary, #f97316) 30%, transparent),
+    color-mix(in srgb, var(--tmpl-primary, #f97316) 8%, transparent)
+  );
+}
+.ln-tmpl-art .lt-cards {
+  display: flex;
+  gap: 5%;
+  margin-top: 6%;
+}
+.ln-tmpl-art .lt-cards i {
+  flex: 1;
+  height: 22%;
+  min-height: 8px;
+  border-radius: 4px;
+  background: var(--app-surface-2);
+}
+.ln-tmpl-art.is-dark .lt-cards i {
+  background: #1b2942;
+}
+.ln-tmpl-art .lt-cta {
+  display: block;
+  margin-top: 6%;
+  height: 12%;
+  width: 44%;
+  border-radius: 99px;
+  background: var(--tmpl-primary, #f97316);
+}
+.ln-tmpl-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+.ln-tmpl-desc {
+  font-size: 12px;
+  color: var(--app-muted);
+  line-height: 1.4;
+}
+@media (max-width: 720px) {
+  .ln-tmpl-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Docs (Phase 5) — theme step template cards ─────────────── */
+.dc-tmpl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.dc-tmpl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 10px;
+  border: 2px solid var(--app-border);
+  background: var(--app-surface);
+  border-radius: 16px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--app-text);
+  transition:
+    border-color 0.15s,
+    transform 0.12s,
+    box-shadow 0.15s;
+}
+.dc-tmpl-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--app-accent);
+  box-shadow: var(--app-shadow-md);
+}
+.dc-tmpl-card.active {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 3px var(--app-accent-soft);
+}
+.dc-tmpl-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--app-border);
+  padding: 8%;
+}
+.dc-tmpl-art.is-dark {
+  background: #0b1220;
+}
+.dc-tmpl-art .dt-bar {
+  display: block;
+  height: 5px;
+  width: 30%;
+  border-radius: 99px;
+  background: var(--tmpl-primary, #f97316);
+}
+.dc-tmpl-art .dt-side {
+  display: block;
+  position: absolute;
+  left: 8%;
+  top: 16%;
+  bottom: 8%;
+  width: 24%;
+  border-radius: 6px;
+  background: var(--app-surface-2);
+}
+.dc-tmpl-art.is-dark .dt-side {
+  background: #1b2942;
+}
+.dc-tmpl-art .dt-body {
+  display: block;
+  position: absolute;
+  right: 8%;
+  top: 16%;
+  width: 56%;
+  height: 34%;
+  border-radius: 6px;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--tmpl-primary, #f97316) 26%, transparent),
+    color-mix(in srgb, var(--tmpl-primary, #f97316) 6%, transparent)
+  );
+}
+.dc-tmpl-art .dt-head {
+  display: block;
+  margin-top: 8%;
+  height: 14%;
+  width: 40%;
+  border-radius: 6px;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--tmpl-primary, #f97316) 26%, transparent),
+    color-mix(in srgb, var(--tmpl-primary, #f97316) 6%, transparent)
+  );
+}
+.dc-tmpl-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+.dc-tmpl-desc {
+  font-size: 12px;
+  color: var(--app-muted);
+  line-height: 1.4;
+}
+@media (max-width: 720px) {
+  .dc-tmpl-grid {
+    grid-template-columns: 1fr;
+  }
 }

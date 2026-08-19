@@ -170,3 +170,10 @@ a.we-button {
   cursor: default;
   touch-action: auto;
 }
+
+/* Keep the editor's empty-image placeholder readable in dark mode. */
+html[data-naytak-theme="dark"] .ws-editor .we-image-empty {
+  background: #1a2338;
+  border-color: #334155;
+  color: #64748b;
+}

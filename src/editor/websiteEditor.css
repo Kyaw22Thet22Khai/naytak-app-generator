@@ -89,7 +89,7 @@
   padding: 12px 6px;
   border: 1px solid var(--app-border);
   border-radius: 10px;
-  background: #fff;
+  background: var(--app-surface);
   cursor: pointer;
   font-family: inherit;
   transition:
@@ -97,13 +97,13 @@
     box-shadow 0.15s ease;
 }
 .ws-element-btn:hover {
-  border-color: #2563eb;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
+  border-color: var(--app-accent);
+  box-shadow: 0 4px 14px var(--app-accent-soft);
 }
 .ws-element-glyph {
   font-size: 20px;
   font-weight: 800;
-  color: #2563eb;
+  color: var(--app-accent);
   line-height: 1;
 }
 .ws-element-btn-label {
@@ -124,13 +124,13 @@
   padding: 8px 10px;
   border: 1px solid var(--app-border);
   border-radius: 10px;
-  background: #fff;
+  background: var(--app-surface);
   cursor: pointer;
   font-family: inherit;
 }
 .ws-page-item.active {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 1px #2563eb;
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 1px var(--app-accent);
 }
 .ws-page-grip {
   color: var(--app-muted);
@@ -147,7 +147,7 @@
   height: 3px;
   margin: 1px 0;
   border-radius: 2px;
-  background: #2563eb;
+  background: var(--app-accent);
 }
 .ws-page-name {
   flex: 1;
@@ -179,21 +179,21 @@
 .ws-template-card {
   border: 1px solid var(--app-border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--app-surface);
   overflow: hidden;
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease;
 }
 .ws-template-card:hover {
-  border-color: #2563eb;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
+  border-color: var(--app-accent);
+  box-shadow: 0 4px 14px var(--app-accent-soft);
 }
 .ws-template-thumb {
   width: 100%;
   overflow: hidden;
   position: relative;
-  background: #eef1f6;
+  background: var(--app-surface-2);
   border-bottom: 1px solid var(--app-border);
 }
 .ws-template-thumb-art {
@@ -230,7 +230,7 @@
   padding: 6px 8px;
   border: 0;
   border-radius: 8px;
-  background: #2563eb;
+  background: var(--app-accent);
   color: #fff;
   font-size: 12px;
   font-weight: 600;
@@ -238,13 +238,13 @@
   font-family: inherit;
 }
 .ws-template-add:hover {
-  background: #1d4ed8;
+  filter: brightness(1.08);
 }
 .ws-template-use {
   padding: 6px 8px;
   border: 1px solid var(--app-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--app-surface);
   color: var(--app-muted);
   font-size: 12px;
   font-weight: 500;
@@ -252,8 +252,8 @@
   font-family: inherit;
 }
 .ws-template-use:hover {
-  border-color: #2563eb;
-  color: #2563eb;
+  border-color: var(--app-accent);
+  color: var(--app-accent);
 }
 
 /* ── Center: canvas ──────────────────────────────────────────── */
@@ -330,7 +330,7 @@
   user-select: none;
 }
 .ws-element.selected {
-  outline: 1.5px solid #2563eb;
+  outline: 1.5px solid var(--app-accent);
 }
 .ws-selection {
   position: absolute;
@@ -344,8 +344,8 @@
   bottom: -6px;
   width: 14px;
   height: 14px;
-  background: #2563eb;
-  border: 2px solid #fff;
+  background: var(--app-accent);
+  border: 2px solid var(--app-surface);
   border-radius: 3px;
   cursor: nwse-resize;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
@@ -360,7 +360,7 @@
   padding: 0;
   resize: none;
   border: 0;
-  outline: 1.5px solid #2563eb;
+  outline: 1.5px solid var(--app-accent);
   background: transparent;
   overflow: hidden;
   z-index: 7;
@@ -434,7 +434,7 @@
   border-radius: 8px;
   font-size: 13px;
   font-family: inherit;
-  background: #fff;
+  background: var(--app-surface);
   color: var(--app-text, #0f172a);
 }
 .ws-icon-grid {
@@ -458,12 +458,12 @@
     background 0.15s ease;
 }
 .ws-icon-btn:hover {
-  border-color: #2563eb;
+  border-color: var(--app-accent);
 }
 .ws-icon-btn.active {
-  border-color: #2563eb;
-  background: #eff6ff;
-  color: #2563eb;
+  border-color: var(--app-accent);
+  background: color-mix(in srgb, var(--app-accent) 12%, var(--app-surface));
+  color: var(--app-accent);
 }
 .ws-icon-btn svg {
   width: 18px;
@@ -483,7 +483,7 @@
   cursor: pointer;
 }
 .ws-swatch.selected {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--app-accent);
   outline-offset: 1px;
 }
 .ws-color-row {
@@ -497,7 +497,7 @@
   padding: 0;
   border: 1px solid var(--app-border);
   border-radius: 6px;
-  background: #fff;
+  background: var(--app-surface);
   cursor: pointer;
 }
 .ws-color-row input[type="text"] {
@@ -520,13 +520,13 @@
   place-items: center;
   border: 1px solid var(--app-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--app-surface);
   cursor: pointer;
   color: var(--app-text, #0f172a);
 }
 .ws-text-tool.active {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: var(--app-accent);
+  border-color: var(--app-accent);
   color: #fff;
 }
 
@@ -535,7 +535,7 @@
   flex: 1;
   overflow: auto;
   padding: 28px;
-  background: #e7eaf0;
+  background: var(--app-bg);
 }
 .ws-preview-frame {
   margin: 0 auto;
@@ -572,7 +572,7 @@
   border-radius: 8px;
 }
 .ws-left {
-  background: linear-gradient(180deg, #ffffff, #fbfcfe);
+  background: linear-gradient(180deg, var(--app-surface), var(--app-surface-2));
 }
 .ws-element-btn {
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
@@ -583,7 +583,7 @@
 }
 .ws-element-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.14);
+  box-shadow: 0 6px 16px var(--app-accent-soft);
 }
 .ws-page-item {
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
@@ -595,16 +595,24 @@
   box-shadow: 0 3px 10px rgba(16, 24, 40, 0.08);
 }
 .ws-page-item.active {
-  background: linear-gradient(120deg, #eff4ff, #f4efff);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--app-accent) 10%, var(--app-surface)),
+    color-mix(in srgb, var(--app-accent-2) 10%, var(--app-surface))
+  );
 }
 .ws-template-add {
-  background: linear-gradient(120deg, #2563eb, #4f46e5);
+  background: linear-gradient(120deg, var(--app-accent), var(--app-accent-2));
 }
 .ws-template-add:hover {
-  background: linear-gradient(120deg, #1d4ed8, #4338ca);
+  background: linear-gradient(
+    120deg,
+    var(--app-accent-dark),
+    var(--app-accent-2-dark)
+  );
 }
 .ws-template-use:hover {
-  background: #f0f6ff;
+  background: color-mix(in srgb, var(--app-accent) 10%, var(--app-surface));
 }
 .ws-canvas {
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
@@ -613,18 +621,57 @@
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
 }
 .ws-icon-btn.active {
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+  box-shadow: 0 0 0 3px var(--app-accent-soft);
 }
 .ws-right-head,
 .ws-center-head {
-  background: linear-gradient(180deg, #ffffff, #f8fafc);
+  background: linear-gradient(180deg, var(--app-surface), var(--app-surface-2));
 }
 .ws-preview-zone {
   background:
     radial-gradient(
       900px 400px at 50% -10%,
-      rgba(37, 99, 235, 0.06),
+      var(--app-accent-soft),
       transparent 60%
     ),
-    #e7eaf0;
+    var(--app-bg);
+}
+
+/* ── Editor dark theme ───────────────────────────────────────── */
+html[data-naytak-theme="dark"] .ws-toolbar {
+  background: rgba(15, 23, 42, 0.85);
+}
+html[data-naytak-theme="dark"] .ws-stage {
+  background: repeating-conic-gradient(#1a2338 0% 25%, #141d30 0% 50%) 0 0 /
+    22px 22px;
+}
+html[data-naytak-theme="dark"] .ws-resize-handle {
+  border-color: #0b1220;
+}
+
+/* ── Editor friendly style — rounder & softer ────────────────── */
+.ws-element-btn {
+  border-radius: 14px;
+}
+.ws-page-item {
+  border-radius: 12px;
+}
+.ws-template-card {
+  border-radius: 16px;
+}
+.ws-template-add,
+.ws-template-use {
+  border-radius: 10px;
+}
+.ws-icon-btn {
+  border-radius: 10px;
+}
+.ws-swatch {
+  border-radius: 8px;
+}
+.ws-drop-line {
+  border-radius: 999px;
+}
+.ws-preview-frame {
+  border-radius: 18px;
 }

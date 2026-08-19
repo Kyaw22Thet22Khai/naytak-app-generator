@@ -2,6 +2,8 @@
 
 A web app that turns user requirements into ready-to-run apps. Users answer a structured wizard, watch a live preview, and download the generated source.
 
+> **App theming** — a light/dark **theme switcher** lives in the header (persisted in `localStorage`). The app uses a warm, friendly **coral/rose** palette (`#f97316`), set on the UI library's `ThemeProvider` (`primaryColor` in `src/main.jsx`) and mirrored by the `--app-accent*` CSS tokens in `src/app.css`. Dark mode swaps those tokens via `html[data-naytak-theme="dark"]`, so the shell, wizards, editor, and library components all follow the toggle. The chrome uses soft, rounded surfaces for a friendlier feel.
+
 ## Portfolio generator
 
 The first supported app type. It walks users through a 5-step wizard and produces a self-contained, dependency-free HTML portfolio site.

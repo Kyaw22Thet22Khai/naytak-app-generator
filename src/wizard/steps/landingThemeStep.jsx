@@ -1,0 +1,196 @@
+import { useState } from "react";
+import {
+  Grid,
+  GridItem,
+  Input,
+  SegmentedControl,
+  Select,
+} from "naytak-react-ui";
+import {
+  ACCENT_PRESETS,
+  COLOR_PRESETS,
+  FONTS,
+  THEME_MODES,
+} from "../../data/design.js";
+import { LANDING_TEMPLATES } from "../../data/landingDesign.js";
+
+const HEX_RE = /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/;
+
+function normalizeHex(value) {
+  const s = String(value || "").trim();
+  const n = s.startsWith("#") ? s : `#${s}`;
+  return HEX_RE.test(n) ? n.toLowerCase() : null;
+}
+
+function Swatches({ colors, value, onPick }) {
+  return (
+    <div className="swatches">
+      {colors.map((c) => (
+        <button
+          key={c.value}
+          type="button"
+          className={`swatch${value === c.value ? " selected" : ""}`}
+          style={{ background: c.value }}
+          onClick={() => onPick(c.value)}
+          aria-label={`${c.name} ${c.value}`}
+          title={c.name}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Preset swatches + custom hex input + native picker, with live preview. */
+function ColorControl({ label, presets, value, onPick }) {
+  const [draft, setDraft] = useState("");
+  const validDraft = normalizeHex(draft);
+  return (
+    <div className="color-control">
+      <span className="wz-label">{label}</span>
+      <Swatches
+        colors={presets}
+        value={value}
+        onPick={(c) => {
+          setDraft("");
+          onPick(c);
+        }}
+      />
+      <div className="color-custom">
+        <span
+          className="color-chip"
+          style={{ background: value }}
+          aria-hidden="true"
+        />
+        <Input
+          size="sm"
+          value={draft}
+          placeholder={value}
+          aria-label={`${label} custom hex`}
+          onChange={(e) => {
+            const raw = e.target.value;
+            setDraft(raw);
+            const n = normalizeHex(raw);
+            if (n) onPick(n);
+          }}
+        />
+        <input
+          type="color"
+          className="color-native"
+          value={normalizeHex(value) || "#f97316"}
+          onChange={(e) => {
+            setDraft("");
+            onPick(e.target.value);
+          }}
+          aria-label={`${label} picker`}
+        />
+      </div>
+      {draft && !validDraft && (
+        <p className="wz-field-error">
+          Enter a 3 or 6 digit hex color, e.g. #f97316
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Tiny artboard that sketches the layout of a landing template. */
+function TemplateArt({ template, primary, dark }) {
+  return (
+    <div
+      className={`ln-tmpl-art${template === "dark" ? " is-dark" : ""}${
+        dark ? " is-dark" : ""
+      }`}
+      style={{ "--tmpl-primary": primary }}>
+      <span className="lt-bar" />
+      <span className="lt-hero" />
+      <span className="lt-cards">
+        <i />
+        <i />
+        <i />
+      </span>
+      <span className="lt-cta" />
+    </div>
+  );
+}
+
+function TemplateCard({ template, active, primary, dark, onSelect }) {
+  return (
+    <button
+      type="button"
+      className={`ln-tmpl-card${active ? " active" : ""}`}
+      onClick={() => onSelect(template.id)}
+      aria-pressed={active}>
+      <TemplateArt template={template.id} primary={primary} dark={dark} />
+      <span className="ln-tmpl-name">{template.label}</span>
+      <span className="ln-tmpl-desc">{template.description}</span>
+    </button>
+  );
+}
+
+export default function LandingThemeStep({ model, update }) {
+  const design = model.design;
+  const dark = design.theme === "dark";
+
+  return (
+    <div className="wz-step">
+      <section>
+        <h3 className="wz-heading">Layout</h3>
+        <p className="wz-hint">Pick the overall structure of the page.</p>
+        <div className="ln-tmpl-grid">
+          {LANDING_TEMPLATES.map((t) => (
+            <TemplateCard
+              key={t.id}
+              template={t}
+              active={design.template === t.id}
+              primary={design.primary}
+              dark={dark}
+              onSelect={(id) => update("design.template", id)}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h3 className="wz-heading">Colors & type</h3>
+        <Grid container spacing={2}>
+          <GridItem xs={12}>
+            <ColorControl
+              label="Primary color"
+              presets={COLOR_PRESETS}
+              value={design.primary}
+              onPick={(v) => update("design.primary", v)}
+            />
+          </GridItem>
+          <GridItem xs={12}>
+            <ColorControl
+              label="Accent color"
+              presets={ACCENT_PRESETS}
+              value={design.accent}
+              onPick={(v) => update("design.accent", v)}
+            />
+          </GridItem>
+          <GridItem xs={12}>
+            <Select
+              label="Font"
+              value={design.font}
+              onChange={(e) => update("design.font", e.target.value)}
+              options={FONTS.map((f) => ({ value: f.name, label: f.name }))}
+            />
+          </GridItem>
+          <GridItem xs={12}>
+            <span className="wz-label">Mode</span>
+            <SegmentedControl
+              block
+              value={design.theme}
+              onChange={(v) => update("design.theme", v)}
+              options={THEME_MODES.map((m) => ({
+                value: m.id,
+                label: m.label,
+              }))}
+            />
+          </GridItem>
+        </Grid>
+      </section>
+    </div>
+  );
+}

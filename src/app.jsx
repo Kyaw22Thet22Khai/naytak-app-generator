@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Button,
   SegmentedControl,
+  useTheme,
   IconRefresh,
   IconSparkles,
   IconHome,
+  IconSun,
+  IconMoon,
 } from "naytak-react-ui";
 import {
   defaultPortfolio,
@@ -17,12 +20,24 @@ import {
   sampleWebsite,
   WEBSITE_STORAGE_KEY,
 } from "./model/website.js";
+import {
+  defaultLanding,
+  sampleLanding,
+  LANDING_STORAGE_KEY,
+} from "./model/landing.js";
+import { defaultDocs, sampleDocs, DOCS_STORAGE_KEY } from "./model/docs.js";
+import { defaultImage, sampleImage, IMAGE_STORAGE_KEY } from "./model/image.js";
 import { usePersistedModel } from "./persist/usePersistedModel.js";
 import PortfolioWizard from "./wizard/portfolioWizard.jsx";
 import PortfolioPreview from "./preview/portfolioPreview.jsx";
 import BlogWizard from "./wizard/blogWizard.jsx";
 import BlogPreview from "./preview/blogPreview.jsx";
+import LandingWizard from "./wizard/landingWizard.jsx";
+import LandingSite from "./preview/landingPreview.jsx";
+import DocsWizard from "./wizard/docsWizard.jsx";
+import DocsSite from "./preview/docsPreview.jsx";
 import WebsiteEditor from "./editor/websiteEditor.jsx";
+import ImageEditor from "./editor/imageEditor.jsx";
 import "./preview/sectionThemes.css";
 import "./app.css";
 
@@ -48,7 +63,39 @@ const GENERATORS = {
     subtitle: "Freeform drag & drop sites",
     icon: "🌐",
   },
+  landing: {
+    title: "Landing",
+    subtitle: "Product & marketing pages",
+    icon: "🚀",
+  },
+  docs: {
+    title: "Docs",
+    subtitle: "Knowledge bases & manuals",
+    icon: "📚",
+  },
+  image: {
+    title: "Image",
+    subtitle: "Posters, social & quote cards",
+    icon: "🎨",
+  },
 };
+
+/** Header button that toggles the app light/dark theme. */
+function ThemeToggle() {
+  const { mode, toggleMode } = useTheme();
+  const dark = mode === "dark";
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      className="theme-toggle"
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Switch to light mode" : "Switch to dark mode"}
+      onClick={toggleMode}>
+      {dark ? <IconSun size={16} /> : <IconMoon size={16} />}
+    </Button>
+  );
+}
 
 function Launcher({ onSelect }) {
   return (
@@ -77,6 +124,16 @@ function Launcher({ onSelect }) {
 }
 
 export default function App() {
+  const { mode } = useTheme();
+  // Keep the chosen theme in localStorage so it survives reloads.
+  useEffect(() => {
+    try {
+      localStorage.setItem("naytak.theme", mode);
+    } catch {
+      /* storage unavailable — ignore */
+    }
+  }, [mode]);
+
   const [screen, setScreen] = useState("home"); // 'home' | 'portfolio' | 'blog' | 'website'
   const [device, setDevice] = useState("desktop");
   const [blogPost, setBlogPost] = useState(null); // index of previewed post, or null
@@ -92,9 +149,24 @@ export default function App() {
     defaultWebsite,
     WEBSITE_STORAGE_KEY,
   );
+  const [landingModel, setLandingModel] = usePersistedModel(
+    defaultLanding,
+    LANDING_STORAGE_KEY,
+  );
+  const [docsModel, setDocsModel] = usePersistedModel(
+    defaultDocs,
+    DOCS_STORAGE_KEY,
+  );
+  const [imageModel, setImageModel] = usePersistedModel(
+    defaultImage,
+    IMAGE_STORAGE_KEY,
+  );
 
   const isBlog = screen === "blog";
   const isWebsite = screen === "website";
+  const isLanding = screen === "landing";
+  const isDocs = screen === "docs";
+  const isImage = screen === "image";
   const active = screen === "home" ? "portfolio" : screen;
 
   const goHome = () => {
@@ -115,6 +187,15 @@ export default function App() {
     } else if (isWebsite) {
       localStorage.removeItem(WEBSITE_STORAGE_KEY);
       setWebsiteModel(defaultWebsite);
+    } else if (isLanding) {
+      localStorage.removeItem(LANDING_STORAGE_KEY);
+      setLandingModel(defaultLanding);
+    } else if (isDocs) {
+      localStorage.removeItem(DOCS_STORAGE_KEY);
+      setDocsModel(defaultDocs);
+    } else if (isImage) {
+      localStorage.removeItem(IMAGE_STORAGE_KEY);
+      setImageModel(defaultImage);
     } else {
       localStorage.removeItem(STORAGE_KEY);
       setPortfolioModel(defaultPortfolio);
@@ -125,6 +206,9 @@ export default function App() {
     setBlogPost(null);
     if (isBlog) setBlogModel(structuredClone(sampleBlog));
     else if (isWebsite) setWebsiteModel(structuredClone(sampleWebsite));
+    else if (isLanding) setLandingModel(structuredClone(sampleLanding));
+    else if (isDocs) setDocsModel(structuredClone(sampleDocs));
+    else if (isImage) setImageModel(structuredClone(sampleImage));
     else setPortfolioModel(structuredClone(samplePortfolio));
   };
 
@@ -145,6 +229,7 @@ export default function App() {
           </div>
         </div>
         <div className="app-header-actions">
+          <ThemeToggle />
           {screen !== "home" && (
             <>
               <Button variant="light" size="sm" onClick={goHome}>
@@ -161,16 +246,26 @@ export default function App() {
         </div>
       </header>
 
-      <main className={`app-main${isWebsite ? " app-main--editor" : ""}`}>
+      <main
+        className={`app-main${isWebsite || isImage ? " app-main--editor" : ""}`}>
         {screen === "home" ? (
           <Launcher onSelect={openGenerator} />
         ) : isWebsite ? (
           <WebsiteEditor model={websiteModel} setModel={setWebsiteModel} />
+        ) : isImage ? (
+          <ImageEditor model={imageModel} setModel={setImageModel} />
         ) : (
           <>
             <aside className="app-wizard">
               {isBlog ? (
                 <BlogWizard model={blogModel} setModel={setBlogModel} />
+              ) : isLanding ? (
+                <LandingWizard
+                  model={landingModel}
+                  setModel={setLandingModel}
+                />
+              ) : isDocs ? (
+                <DocsWizard model={docsModel} setModel={setDocsModel} />
               ) : (
                 <PortfolioWizard
                   model={portfolioModel}
@@ -197,6 +292,10 @@ export default function App() {
                     postIndex={blogPost}
                     onSelectPost={setBlogPost}
                   />
+                ) : isLanding ? (
+                  <LandingSite key={device} model={landingModel} />
+                ) : isDocs ? (
+                  <DocsSite key={device} model={docsModel} />
                 ) : (
                   <PortfolioPreview key={device} model={portfolioModel} />
                 )}
