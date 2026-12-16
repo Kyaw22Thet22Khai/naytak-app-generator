@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { IconCopy, IconTrash } from "naytak-react-ui";
 import {
   elementStyle,
   photoFilterString,
@@ -98,6 +99,8 @@ export default function ImageCanvas({
   selectedId,
   onSelect,
   onChange,
+  onDuplicate,
+  onRemove,
   interactive = true,
 }) {
   const { w, h } = model.canvas;
@@ -175,6 +178,13 @@ export default function ImageCanvas({
   };
 
   const selected = model.elements.find((e) => e.id === selectedId) || null;
+  const showTools = interactive && selected && (onDuplicate || onRemove);
+  const selScreenX = selected ? selected.x * scale : 0;
+  const selScreenY = selected ? selected.y * scale : 0;
+  const toolsStyle = {
+    left: Math.max(0, selScreenX),
+    top: selScreenY >= 40 ? selScreenY - 38 : selScreenY + 6,
+  };
 
   return (
     <div className="img-stage">
@@ -224,6 +234,32 @@ export default function ImageCanvas({
             </div>
           )}
         </div>
+        {showTools && (
+          <div
+            className="img-el-tools"
+            style={toolsStyle}
+            onPointerDown={(ev) => ev.stopPropagation()}>
+            {onDuplicate && (
+              <button
+                type="button"
+                title="Duplicate"
+                aria-label="Duplicate element"
+                onClick={() => onDuplicate(selected.id)}>
+                <IconCopy size={15} />
+              </button>
+            )}
+            {onRemove && (
+              <button
+                type="button"
+                className="danger"
+                title="Delete"
+                aria-label="Delete element"
+                onClick={() => onRemove(selected.id)}>
+                <IconTrash size={15} />
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

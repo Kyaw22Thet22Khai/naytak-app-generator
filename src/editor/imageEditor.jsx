@@ -130,8 +130,9 @@ export default function ImageEditor({ model, setModel }) {
       ...m,
       elements: updateElementProps(m.elements, id, patch),
     }));
-  const handleAdd = (type) => {
+  const handleAdd = (type, extraProps) => {
     const element = createImageElement(type, model.canvas);
+    if (extraProps) element.props = { ...element.props, ...extraProps };
     apply((m) => ({ ...m, elements: addElement(m.elements, element) }), true);
     setSelectedId(element.id);
   };
@@ -270,6 +271,8 @@ export default function ImageEditor({ model, setModel }) {
             selectedId={selectedId}
             onSelect={setSelectedId}
             onChange={patchElement}
+            onDuplicate={handleDuplicate}
+            onRemove={handleRemove}
           />
           <div className="img-zoom">{Math.round(scale * 100)}%</div>
         </section>

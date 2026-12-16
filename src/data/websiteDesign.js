@@ -299,6 +299,115 @@ export const ICONS = [
       "m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21",
     ],
   },
+  {
+    id: "crown",
+    label: "Crown",
+    paths: ["M2 18h20l-2.5-9.5-4.5 4-3-6.5-3 6.5-4.5-4z"],
+  },
+  {
+    id: "gem",
+    label: "Gem",
+    paths: [
+      "M6 3h12l4 6-10 13L2 9z",
+      "M11 3 8 9l4 6 4-6-3-6z",
+    ],
+  },
+  {
+    id: "flag",
+    label: "Flag",
+    paths: [
+      "M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z",
+      "M4 22v-7",
+    ],
+  },
+  {
+    id: "briefcase",
+    label: "Briefcase",
+    paths: [
+      "M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z",
+      "M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2",
+    ],
+  },
+  {
+    id: "folder",
+    label: "Folder",
+    paths: [
+      "M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z",
+    ],
+  },
+  {
+    id: "file",
+    label: "File",
+    paths: [
+      "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z",
+      "M14 2v6h6",
+    ],
+  },
+  {
+    id: "award",
+    label: "Award",
+    paths: [
+      "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z",
+      "m8.21 13.89-1.21 7.11 5-3 5 3-1.21-7.12",
+    ],
+  },
+  {
+    id: "send",
+    label: "Send",
+    paths: ["m22 2-7 20-4-9-9-4z", "M22 2 11 13"],
+  },
+  {
+    id: "leaf",
+    label: "Leaf",
+    paths: [
+      "M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z",
+      "M2 21c0-3 1.85-5.36 5.08-6",
+    ],
+  },
+  {
+    id: "droplet",
+    label: "Droplet",
+    paths: [
+      "M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z",
+    ],
+  },
+  {
+    id: "shopping-bag",
+    label: "Shopping bag",
+    paths: [
+      "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z",
+      "M3 6h18",
+      "M16 10a4 4 0 0 1-8 0",
+    ],
+  },
+  {
+    id: "message-circle",
+    label: "Message",
+    paths: [
+      "M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z",
+    ],
+  },
+  {
+    id: "thumbs-down",
+    label: "Thumbs down",
+    paths: [
+      "M17 14V2",
+      "M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88z",
+    ],
+  },
+  {
+    id: "umbrella",
+    label: "Umbrella",
+    paths: ["M12 12v8a2 2 0 0 0 4 0", "M2 12a10 10 0 0 1 20 0z"],
+  },
+  {
+    id: "credit-card",
+    label: "Credit card",
+    paths: [
+      "M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",
+      "M1 10h22",
+    ],
+  },
 ];
 
 /* Small layout builders shared by several templates. */
