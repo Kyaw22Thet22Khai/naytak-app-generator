@@ -1,5 +1,10 @@
 import { useRef } from "react";
-import { elementStyle, photoFilterString, iconPaths } from "./imageRender.js";
+import {
+  elementStyle,
+  photoFilterString,
+  iconPaths,
+  shapeClipPath,
+} from "./imageRender.js";
 
 /** Render the visual content of one element (fills its absolute box). */
 function ElementContent({ e }) {
@@ -24,7 +29,9 @@ function ElementContent({ e }) {
           {p.text || "Text"}
         </div>
       );
-    case "shape":
+    case "shape": {
+      const shape = p.shape || "rect";
+      const clip = shapeClipPath(shape);
       return (
         <div
           className="img-el-shape"
@@ -32,15 +39,17 @@ function ElementContent({ e }) {
             width: "100%",
             height: "100%",
             background: p.fill || "#f97316",
+            clipPath: clip || undefined,
             borderRadius:
-              p.shape === "circle"
+              shape === "circle"
                 ? "50%"
-                : p.radius !== undefined
+                : !clip && p.radius !== undefined
                   ? `${p.radius}px`
                   : undefined,
           }}
         />
       );
+    }
     case "icon":
       return (
         <div

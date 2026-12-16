@@ -36,6 +36,72 @@ export function iconPaths(id) {
   return icon.paths;
 }
 
+/**
+ * Polygon shapes as normalized [x, y] points (0..1 within the element box).
+ * Single source of truth for both the DOM clip-path preview and the Canvas-2D
+ * export, so the live canvas and the exported PNG always match.
+ */
+export const SHAPE_POLYGONS = {
+  triangle: [
+    [0.5, 0.03],
+    [0.97, 0.97],
+    [0.03, 0.97],
+  ],
+  diamond: [
+    [0.5, 0],
+    [1, 0.5],
+    [0.5, 1],
+    [0, 0.5],
+  ],
+  pentagon: [
+    [0.5, 0],
+    [1, 0.38],
+    [0.82, 1],
+    [0.18, 1],
+    [0, 0.38],
+  ],
+  hexagon: [
+    [0.25, 0.03],
+    [0.75, 0.03],
+    [1, 0.5],
+    [0.75, 0.97],
+    [0.25, 0.97],
+    [0, 0.5],
+  ],
+  star: [
+    [0.5, 0],
+    [0.618, 0.345],
+    [0.98, 0.345],
+    [0.688, 0.567],
+    [0.802, 0.905],
+    [0.5, 0.695],
+    [0.198, 0.905],
+    [0.312, 0.567],
+    [0.02, 0.345],
+    [0.382, 0.345],
+  ],
+};
+
+/** Picker options, in display order. rect/circle are drawn specially. */
+export const SHAPE_OPTIONS = [
+  { id: "rect", label: "Rectangle" },
+  { id: "circle", label: "Circle" },
+  { id: "triangle", label: "Triangle" },
+  { id: "diamond", label: "Diamond" },
+  { id: "pentagon", label: "Pentagon" },
+  { id: "hexagon", label: "Hexagon" },
+  { id: "star", label: "Star" },
+];
+
+/** CSS clip-path polygon() for a polygon shape, or null for rect/circle. */
+export function shapeClipPath(shape) {
+  const pts = SHAPE_POLYGONS[shape];
+  if (!pts) return null;
+  return `polygon(${pts
+    .map(([px, py]) => `${(px * 100).toFixed(2)}% ${(py * 100).toFixed(2)}%`)
+    .join(", ")})`;
+}
+
 /* ------------------------------------------------------------------ */
 /* Canvas-2D export engine                                             */
 /* ------------------------------------------------------------------ */
@@ -192,9 +258,20 @@ function drawElement(ctx, e, globalFilter = "") {
     }
     case "shape": {
       ctx.fillStyle = p.fill || "#f97316";
-      if (p.shape === "circle") {
+      const shape = p.shape || "rect";
+      if (shape === "circle") {
         ctx.beginPath();
         ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (SHAPE_POLYGONS[shape]) {
+        ctx.beginPath();
+        SHAPE_POLYGONS[shape].forEach(([px, py], i) => {
+          const cx = x + px * w;
+          const cy = y + py * h;
+          if (i === 0) ctx.moveTo(cx, cy);
+          else ctx.lineTo(cx, cy);
+        });
+        ctx.closePath();
         ctx.fill();
       } else {
         drawRoundedRect(ctx, x, y, w, h, p.radius ?? 0);

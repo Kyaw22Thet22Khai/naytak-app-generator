@@ -18,6 +18,7 @@ import {
 import { ColorControl, ImageUpload } from "./imageControls.jsx";
 import { FONTS, COLOR_PRESETS, ACCENT_PRESETS } from "../data/design.js";
 import { ICONS } from "../data/websiteDesign.js";
+import { SHAPE_OPTIONS, shapeClipPath } from "./imageRender.js";
 
 const WEIGHTS = ["400", "500", "600", "700", "800", "900"];
 
@@ -191,16 +192,31 @@ function ShapeControls({ e, patchProps }) {
     <>
       <div className="ip-field">
         <span className="ip-label">Shape</span>
-        <SegmentedControl
-          block
-          size="sm"
-          value={p.shape || "rect"}
-          onChange={(v) => patchProps(e.id, { shape: v })}
-          options={[
-            { value: "rect", label: "Rect" },
-            { value: "circle", label: "Circle" },
-          ]}
-        />
+        <div className="ip-shape-grid">
+          {SHAPE_OPTIONS.map((s) => {
+            const clip = shapeClipPath(s.id);
+            const active = (p.shape || "rect") === s.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                className={`ip-shape-btn${active ? " active" : ""}`}
+                title={s.label}
+                aria-label={s.label}
+                aria-pressed={active}
+                onClick={() => patchProps(e.id, { shape: s.id })}>
+                <span
+                  className="ip-shape-glyph"
+                  style={{
+                    clipPath: clip || undefined,
+                    borderRadius:
+                      s.id === "circle" ? "50%" : s.id === "rect" ? "3px" : 0,
+                  }}
+                />
+              </button>
+            );
+          })}
+        </div>
       </div>
       <ColorControl
         label="Fill"
@@ -359,7 +375,14 @@ function PhotoControls({ e, patchProps }) {
   );
 }
 
-function ElementPanel({ e, patchElement, patchProps }) {
+function ElementPanel({
+  e,
+  patchElement,
+  patchProps,
+  onReorder,
+  onDuplicate,
+  onRemove,
+}) {
   let controls = null;
   if (e.type === "text")
     controls = <TextControls e={e} patchProps={patchProps} />;
@@ -389,6 +412,36 @@ function ElementPanel({ e, patchElement, patchProps }) {
           patchProps={patchProps}
         />
         {controls}
+        <div className="ip-field">
+          <span className="ip-label">Arrange</span>
+          <div className="ip-el-actions">
+            <Button
+              size="sm"
+              variant="light"
+              onClick={() => onReorder?.(e.id, 1)}>
+              <IconArrowUp size={15} /> Front
+            </Button>
+            <Button
+              size="sm"
+              variant="light"
+              onClick={() => onReorder?.(e.id, -1)}>
+              <IconArrowDown size={15} /> Back
+            </Button>
+            <Button
+              size="sm"
+              variant="light"
+              onClick={() => onDuplicate?.(e.id)}>
+              <IconCopy size={15} /> Duplicate
+            </Button>
+            <Button
+              size="sm"
+              variant="light"
+              className="ip-btn-danger"
+              onClick={() => onRemove?.(e.id)}>
+              <IconTrash size={15} /> Delete
+            </Button>
+          </div>
+        </div>
       </Stack>
     </section>
   );
@@ -625,6 +678,9 @@ export default function ImagePropertiesPanel({
             e={selected}
             patchElement={patchElement}
             patchProps={patchProps}
+            onReorder={onReorder}
+            onDuplicate={onDuplicate}
+            onRemove={onRemove}
           />
         ) : (
           <p className="ip-muted ip-hint">
