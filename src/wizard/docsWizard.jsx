@@ -12,19 +12,41 @@ import { docsSlug } from "../model/docs.js";
 import { generateDocsSite } from "../generator/docsGenerator.js";
 import { downloadFilesAsZip } from "../generator/downloadZip.js";
 import { validateDocsStep } from "./docsValidation.js";
+import { StepHeader, FirstRunBanner } from "./ui.jsx";
 import DocsSiteStep from "./steps/docsSiteStep.jsx";
 import DocsContentStep from "./steps/docsContentStep.jsx";
 import DocsThemeStep from "./steps/docsThemeStep.jsx";
 import DocsExportStep from "./steps/docsExportStep.jsx";
 
 const STEP_DEFS = [
-  { title: "Site", component: DocsSiteStep },
-  { title: "Content", component: DocsContentStep },
-  { title: "Theme", component: DocsThemeStep },
-  { title: "Export", component: DocsExportStep },
+  {
+    title: "Site",
+    desc: "Name your knowledge base and set its tagline.",
+    component: DocsSiteStep,
+  },
+  {
+    title: "Content",
+    desc: "Add the sections and pages for your documentation.",
+    component: DocsContentStep,
+  },
+  {
+    title: "Theme",
+    desc: "Pick fonts and the look of your docs site.",
+    component: DocsThemeStep,
+  },
+  {
+    title: "Export",
+    desc: "Review and download your docs as a static site.",
+    component: DocsExportStep,
+  },
 ];
 
-export default function DocsWizard({ model, setModel }) {
+export default function DocsWizard({
+  model,
+  setModel,
+  pristine,
+  onLoadSample,
+}) {
   const [step, setStep] = useState(0);
   const [attempted, setAttempted] = useState(false);
   const update = (path, value) => setModel((m) => updatePath(m, path, value));
@@ -78,6 +100,15 @@ export default function DocsWizard({ model, setModel }) {
         />
       </div>
       <div className="wizard-body">
+        {pristine && step === 0 && (
+          <FirstRunBanner onLoadSample={onLoadSample} />
+        )}
+        <StepHeader
+          index={step}
+          total={STEP_DEFS.length}
+          title={STEP_DEFS[step].title}
+          desc={STEP_DEFS[step].desc}
+        />
         {attempted && !validation.ok && (
           <Alert
             color="danger"

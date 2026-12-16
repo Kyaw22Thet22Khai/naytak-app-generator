@@ -12,6 +12,7 @@ import { blogSlug } from "../model/blog.js";
 import { generateBlogSite } from "../generator/blogGenerator.js";
 import { downloadFilesAsZip } from "../generator/downloadZip.js";
 import { validateBlogStep } from "./blogValidation.js";
+import { StepHeader, FirstRunBanner } from "./ui.jsx";
 import BlogSiteStep from "./steps/blogSiteStep.jsx";
 import BlogPostsStep from "./steps/blogPostsStep.jsx";
 import BlogThemeStep from "./steps/blogThemeStep.jsx";
@@ -19,14 +20,39 @@ import BlogColorStep from "./steps/blogColorStep.jsx";
 import BlogExportStep from "./steps/blogExportStep.jsx";
 
 const STEP_DEFS = [
-  { title: "Site", component: BlogSiteStep },
-  { title: "Posts", component: BlogPostsStep },
-  { title: "Theme", component: BlogThemeStep },
-  { title: "Color", component: BlogColorStep },
-  { title: "Export", component: BlogExportStep },
+  {
+    title: "Site",
+    desc: "Name your blog, add an author, and link your socials.",
+    component: BlogSiteStep,
+  },
+  {
+    title: "Posts",
+    desc: "Write your posts — titles, dates, tags, and content.",
+    component: BlogPostsStep,
+  },
+  {
+    title: "Theme",
+    desc: "Pick a template and fonts for your blog's look.",
+    component: BlogThemeStep,
+  },
+  {
+    title: "Color",
+    desc: "Choose the accent colors for links and highlights.",
+    component: BlogColorStep,
+  },
+  {
+    title: "Export",
+    desc: "Review and download your blog as static files.",
+    component: BlogExportStep,
+  },
 ];
 
-export default function BlogWizard({ model, setModel }) {
+export default function BlogWizard({
+  model,
+  setModel,
+  pristine,
+  onLoadSample,
+}) {
   const [step, setStep] = useState(0);
   const [attempted, setAttempted] = useState(false);
   const update = (path, value) => setModel((m) => updatePath(m, path, value));
@@ -80,6 +106,15 @@ export default function BlogWizard({ model, setModel }) {
         />
       </div>
       <div className="wizard-body">
+        {pristine && step === 0 && (
+          <FirstRunBanner onLoadSample={onLoadSample} />
+        )}
+        <StepHeader
+          index={step}
+          total={STEP_DEFS.length}
+          title={STEP_DEFS[step].title}
+          desc={STEP_DEFS[step].desc}
+        />
         {attempted && !validation.ok && (
           <Alert
             color="danger"

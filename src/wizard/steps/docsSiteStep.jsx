@@ -1,15 +1,11 @@
 import { Divider, Grid, GridItem, Input, Switch } from "naytak-react-ui";
-import { WzField } from "../ui.jsx";
+import { CharCount, WzField } from "../ui.jsx";
 
 export default function DocsSiteStep({ model, update, fieldErrors }) {
   const err = (path) => fieldErrors?.[path];
   return (
     <div className="wz-step">
       <section>
-        <h3 className="wz-heading">Docs</h3>
-        <p className="wz-hint">
-          The name of your knowledge base and a tagline.
-        </p>
         <Grid container spacing={2}>
           <GridItem xs={12}>
             <WzField error={err("meta.title")}>
@@ -27,6 +23,11 @@ export default function DocsSiteStep({ model, update, fieldErrors }) {
               value={model.meta.tagline}
               onChange={(e) => update("meta.tagline", e.target.value)}
               placeholder="Everything you need to build with Nimbus."
+            />
+            <CharCount
+              value={model.meta.tagline}
+              recommended={60}
+              hint="one memorable line"
             />
           </GridItem>
         </Grid>

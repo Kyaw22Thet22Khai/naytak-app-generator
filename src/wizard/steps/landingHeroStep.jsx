@@ -1,5 +1,5 @@
 import { Divider, Grid, GridItem, Input, Textarea } from "naytak-react-ui";
-import { ImageUpload, WzField } from "../ui.jsx";
+import { CharCount, ImageUpload, WzField } from "../ui.jsx";
 
 export default function LandingHeroStep({ model, update, fieldErrors }) {
   const h = model.hero;
@@ -27,6 +27,11 @@ export default function LandingHeroStep({ model, update, fieldErrors }) {
               value={h.subheading}
               onChange={(e) => update("hero.subheading", e.target.value)}
               placeholder="A short, punchy sentence that sells the benefit."
+            />
+            <CharCount
+              value={h.subheading}
+              recommended={140}
+              hint="keep it skimmable"
             />
           </GridItem>
         </Grid>

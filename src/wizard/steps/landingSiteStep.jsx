@@ -1,15 +1,11 @@
 import { Divider, Grid, GridItem, Input } from "naytak-react-ui";
-import { WzField } from "../ui.jsx";
+import { CharCount, WzField } from "../ui.jsx";
 
 export default function LandingSiteStep({ model, update, fieldErrors }) {
   const err = (path) => fieldErrors?.[path];
   return (
     <div className="wz-step">
       <section>
-        <h3 className="wz-heading">Brand</h3>
-        <p className="wz-hint">
-          Your product or brand name and a one-line tagline.
-        </p>
         <Grid container spacing={2}>
           <GridItem xs={12}>
             <WzField error={err("meta.siteName")}>
@@ -27,6 +23,11 @@ export default function LandingSiteStep({ model, update, fieldErrors }) {
               value={model.meta.tagline}
               onChange={(e) => update("meta.tagline", e.target.value)}
               placeholder="Know your product, instantly."
+            />
+            <CharCount
+              value={model.meta.tagline}
+              recommended={60}
+              hint="one memorable line"
             />
           </GridItem>
         </Grid>

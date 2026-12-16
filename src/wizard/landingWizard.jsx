@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Alert,
   Button,
@@ -12,6 +12,7 @@ import { landingSlug } from "../model/landing.js";
 import { generateLandingSite } from "../generator/landingGenerator.js";
 import { downloadFilesAsZip } from "../generator/downloadZip.js";
 import { validateLandingStep } from "./landingValidation.js";
+import { StepHeader, FirstRunBanner } from "./ui.jsx";
 import LandingSiteStep from "./steps/landingSiteStep.jsx";
 import LandingHeroStep from "./steps/landingHeroStep.jsx";
 import LandingFeaturesStep from "./steps/landingFeaturesStep.jsx";
@@ -21,17 +22,67 @@ import LandingThemeStep from "./steps/landingThemeStep.jsx";
 import LandingExportStep from "./steps/landingExportStep.jsx";
 
 const STEP_DEFS = [
-  { title: "Site", component: LandingSiteStep },
-  { title: "Hero", component: LandingHeroStep },
-  { title: "Features", component: LandingFeaturesStep },
-  { title: "Pricing", component: LandingPricingStep },
-  { title: "FAQ & Contact", component: LandingFaqContactStep },
-  { title: "Theme", component: LandingThemeStep },
-  { title: "Export", component: LandingExportStep },
+  {
+    title: "Site",
+    desc: "Set your product name and the tagline visitors see first.",
+    anchor: "ln-top",
+    component: LandingSiteStep,
+  },
+  {
+    title: "Hero",
+    desc: "Craft the headline, subtext, and main call-to-action.",
+    anchor: "ln-top",
+    component: LandingHeroStep,
+  },
+  {
+    title: "Features",
+    desc: "List the features that make your product shine.",
+    anchor: "ln-features",
+    component: LandingFeaturesStep,
+  },
+  {
+    title: "Pricing",
+    desc: "Add pricing plans and what each one includes.",
+    anchor: "ln-pricing",
+    component: LandingPricingStep,
+  },
+  {
+    title: "FAQ & Contact",
+    desc: "Answer common questions and add a way to get in touch.",
+    anchor: "ln-faq",
+    component: LandingFaqContactStep,
+  },
+  {
+    title: "Theme",
+    desc: "Pick fonts and the overall visual style.",
+    anchor: "ln-top",
+    component: LandingThemeStep,
+  },
+  {
+    title: "Export",
+    desc: "Review and download your finished landing page.",
+    anchor: null,
+    component: LandingExportStep,
+  },
 ];
 
-export default function LandingWizard({ model, setModel }) {
+export default function LandingWizard({
+  model,
+  setModel,
+  pristine,
+  onLoadSample,
+  onFocusSection,
+}) {
   const [step, setStep] = useState(0);
+  const firstFocus = useRef(true);
+  // On step change, nudge the live preview to the matching section.
+  useEffect(() => {
+    if (firstFocus.current) {
+      firstFocus.current = false;
+      return;
+    }
+    onFocusSection?.(STEP_DEFS[step].anchor);
+  }, [step, onFocusSection]);
   const [attempted, setAttempted] = useState(false);
   const update = (path, value) => setModel((m) => updatePath(m, path, value));
   const StepComponent = STEP_DEFS[step].component;
@@ -84,6 +135,15 @@ export default function LandingWizard({ model, setModel }) {
         />
       </div>
       <div className="wizard-body">
+        {pristine && step === 0 && (
+          <FirstRunBanner onLoadSample={onLoadSample} />
+        )}
+        <StepHeader
+          index={step}
+          total={STEP_DEFS.length}
+          title={STEP_DEFS[step].title}
+          desc={STEP_DEFS[step].desc}
+        />
         {attempted && !validation.ok && (
           <Alert
             color="danger"

@@ -11,7 +11,7 @@ import {
   IconPlus,
 } from "naytak-react-ui";
 import { SOCIAL_PLATFORMS } from "../../data/design.js";
-import { ImageUpload, RemoveButton, WzField } from "../ui.jsx";
+import { CharCount, ImageUpload, RemoveButton, WzField } from "../ui.jsx";
 
 /** Step 1 — blog identity, author, and social links. */
 export default function BlogSiteStep({ model, update, fieldErrors }) {
@@ -54,6 +54,11 @@ export default function BlogSiteStep({ model, update, fieldErrors }) {
                 onChange={(e) => update("meta.tagline", e.target.value)}
                 placeholder="Notes on design, code, and building things that last."
               />
+              <CharCount
+                value={m.tagline}
+                recommended={60}
+                hint="one memorable line"
+              />
             </GridItem>
             <GridItem xs={12}>
               <Textarea
@@ -62,6 +67,11 @@ export default function BlogSiteStep({ model, update, fieldErrors }) {
                 value={m.description}
                 onChange={(e) => update("meta.description", e.target.value)}
                 placeholder="A short paragraph about what this blog covers."
+              />
+              <CharCount
+                value={m.description}
+                recommended={160}
+                hint="used for search & social previews"
               />
             </GridItem>
           </Grid>

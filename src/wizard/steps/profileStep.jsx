@@ -1,5 +1,5 @@
 import { Grid, GridItem, Input, Textarea } from "naytak-react-ui";
-import { ImageUpload, WzField } from "../ui.jsx";
+import { CharCount, ImageUpload, WzField } from "../ui.jsx";
 
 export default function ProfileStep({ model, update, fieldErrors }) {
   const p = model.profile;
@@ -31,6 +31,11 @@ export default function ProfileStep({ model, update, fieldErrors }) {
             value={p.tagline}
             onChange={(e) => update("profile.tagline", e.target.value)}
             placeholder="A short, punchy sentence about you"
+          />
+          <CharCount
+            value={p.tagline}
+            recommended={60}
+            hint="one memorable line"
           />
         </GridItem>
         <GridItem xs={12}>

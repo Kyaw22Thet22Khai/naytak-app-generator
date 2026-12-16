@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Button,
   SegmentedControl,
@@ -46,6 +46,9 @@ const DEVICES = [
   { value: "tablet", label: "Tablet" },
   { value: "mobile", label: "Mobile" },
 ];
+
+/** True when a model still deep-equals its default (user hasn't started yet). */
+const isSame = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const GENERATORS = {
   portfolio: {
@@ -162,6 +165,33 @@ export default function App() {
     IMAGE_STORAGE_KEY,
   );
 
+  // Smart preview: scroll the live preview to the section matching the active
+  // wizard step and briefly flash it, keeping edits and output connected.
+  const stageRef = useRef(null);
+  const [previewFocus, setPreviewFocus] = useState(null);
+  useEffect(() => {
+    if (!previewFocus?.anchor) return;
+    const stage = stageRef.current;
+    if (!stage) return;
+    const el = stage.querySelector(`#${CSS.escape(previewFocus.anchor)}`);
+    if (!el) return;
+    const sr = stage.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    stage.scrollTo({
+      top: stage.scrollTop + (r.top - sr.top) - 12,
+      behavior: "smooth",
+    });
+    el.classList.add("preview-flash");
+    const t = setTimeout(() => el.classList.remove("preview-flash"), 1200);
+    return () => clearTimeout(t);
+  }, [previewFocus]);
+  const focusSection = useCallback(
+    (anchor) => setPreviewFocus({ anchor, n: Date.now() }),
+    [],
+  );
+  // On narrow screens the wizard and preview become Edit | Preview tabs.
+  const [mobileView, setMobileView] = useState("edit");
+
   const isBlog = screen === "blog";
   const isWebsite = screen === "website";
   const isLanding = screen === "landing";
@@ -247,6 +277,7 @@ export default function App() {
       </header>
 
       <main
+        data-mobile-view={mobileView}
         className={`app-main${isWebsite || isImage ? " app-main--editor" : ""}`}>
         {screen === "home" ? (
           <Launcher onSelect={openGenerator} />
@@ -256,20 +287,54 @@ export default function App() {
           <ImageEditor model={imageModel} setModel={setImageModel} />
         ) : (
           <>
+            <div className="app-mobile-tabs" role="tablist" aria-label="View">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mobileView === "edit"}
+                className={`app-mobile-tab${mobileView === "edit" ? " is-active" : ""}`}
+                onClick={() => setMobileView("edit")}>
+                Edit
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mobileView === "preview"}
+                className={`app-mobile-tab${mobileView === "preview" ? " is-active" : ""}`}
+                onClick={() => setMobileView("preview")}>
+                Preview
+              </button>
+            </div>
             <aside className="app-wizard">
               {isBlog ? (
-                <BlogWizard model={blogModel} setModel={setBlogModel} />
+                <BlogWizard
+                  model={blogModel}
+                  setModel={setBlogModel}
+                  pristine={isSame(blogModel, defaultBlog)}
+                  onLoadSample={loadSample}
+                />
               ) : isLanding ? (
                 <LandingWizard
                   model={landingModel}
                   setModel={setLandingModel}
+                  pristine={isSame(landingModel, defaultLanding)}
+                  onLoadSample={loadSample}
+                  onFocusSection={focusSection}
                 />
               ) : isDocs ? (
-                <DocsWizard model={docsModel} setModel={setDocsModel} />
+                <DocsWizard
+                  model={docsModel}
+                  setModel={setDocsModel}
+                  pristine={isSame(docsModel, defaultDocs)}
+                  onLoadSample={loadSample}
+                />
               ) : (
                 <PortfolioWizard
                   model={portfolioModel}
                   setModel={setPortfolioModel}
+                  pristine={isSame(portfolioModel, defaultPortfolio)}
+                  onLoadSample={loadSample}
+                  onFocusSection={focusSection}
                 />
               )}
             </aside>
@@ -284,7 +349,7 @@ export default function App() {
                   onChange={setDevice}
                 />
               </div>
-              <div className={`preview-stage stage-${device}`}>
+              <div ref={stageRef} className={`preview-stage stage-${device}`}>
                 {isBlog ? (
                   <BlogPreview
                     key={device}

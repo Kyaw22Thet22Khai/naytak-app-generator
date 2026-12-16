@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Alert,
   Button,
@@ -14,6 +14,7 @@ import {
 } from "../generator/htmlGenerator.js";
 import { downloadFilesAsZip } from "../generator/downloadZip.js";
 import { validateStep } from "./validation.js";
+import { StepHeader, FirstRunBanner } from "./ui.jsx";
 import ProfileStep from "./steps/profileStep.jsx";
 import ContentStep from "./steps/contentStep.jsx";
 import ProjectsStep from "./steps/projectsStep.jsx";
@@ -22,16 +23,61 @@ import ColorStep from "./steps/colorStep.jsx";
 import ReviewStep from "./steps/reviewStep.jsx";
 
 const STEP_DEFS = [
-  { title: "Profile", component: ProfileStep },
-  { title: "Content", component: ContentStep },
-  { title: "Work", component: ProjectsStep },
-  { title: "Theme", component: ThemeStep },
-  { title: "Color", component: ColorStep },
-  { title: "Export", component: ReviewStep },
+  {
+    title: "Profile",
+    desc: "Tell visitors who you are — your name, role, and how to reach you.",
+    anchor: "pf-hero",
+    component: ProfileStep,
+  },
+  {
+    title: "Content",
+    desc: "Write your bio and list the skills you want to highlight.",
+    anchor: "pf-about",
+    component: ContentStep,
+  },
+  {
+    title: "Work",
+    desc: "Showcase the projects and experience you're proud of.",
+    anchor: "pf-projects",
+    component: ProjectsStep,
+  },
+  {
+    title: "Theme",
+    desc: "Choose fonts and layout that fit your personal style.",
+    anchor: "pf-hero",
+    component: ThemeStep,
+  },
+  {
+    title: "Color",
+    desc: "Pick an accent palette for buttons, links, and highlights.",
+    anchor: "pf-hero",
+    component: ColorStep,
+  },
+  {
+    title: "Export",
+    desc: "Review everything, then download your ready-to-host site.",
+    anchor: null,
+    component: ReviewStep,
+  },
 ];
 
-export default function PortfolioWizard({ model, setModel }) {
+export default function PortfolioWizard({
+  model,
+  setModel,
+  pristine,
+  onLoadSample,
+  onFocusSection,
+}) {
   const [step, setStep] = useState(0);
+  const firstFocus = useRef(true);
+  // On step change, nudge the live preview to the matching section.
+  useEffect(() => {
+    if (firstFocus.current) {
+      firstFocus.current = false;
+      return;
+    }
+    onFocusSection?.(STEP_DEFS[step].anchor);
+  }, [step, onFocusSection]);
   const [attempted, setAttempted] = useState(false);
   const update = (path, value) => setModel((m) => updatePath(m, path, value));
   const StepComponent = STEP_DEFS[step].component;
@@ -81,6 +127,15 @@ export default function PortfolioWizard({ model, setModel }) {
         />
       </div>
       <div className="wizard-body">
+        {pristine && step === 0 && (
+          <FirstRunBanner onLoadSample={onLoadSample} />
+        )}
+        <StepHeader
+          index={step}
+          total={STEP_DEFS.length}
+          title={STEP_DEFS[step].title}
+          desc={STEP_DEFS[step].desc}
+        />
         {attempted && !validation.ok && (
           <Alert
             color="danger"

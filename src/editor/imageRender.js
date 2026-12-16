@@ -169,6 +169,9 @@ function drawElement(ctx, e, globalFilter = "") {
       ctx.font = `${p.weight || "400"} ${p.fontSize || 40}px "${p.font || "Inter"}, sans-serif`;
       ctx.textAlign = p.align || "left";
       ctx.textBaseline = "middle";
+      // Match the DOM preview's letter-spacing. Set before measuring so
+      // wrapCanvasText accounts for it; ctx.save/restore resets it after.
+      ctx.letterSpacing = p.letterSpacing ? `${p.letterSpacing}px` : "0px";
       if (p.bg) {
         ctx.fillStyle = p.bg;
         drawRoundedRect(ctx, x, y, w, h, p.radius ?? 0);
