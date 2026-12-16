@@ -5,6 +5,7 @@
  */
 
 import { CANVAS_W, defaultWebsite } from "../model/website.js";
+import { buildSeoMeta } from "./seoMeta.js";
 import { FONTS } from "../data/design.js";
 import { ICONS } from "../data/websiteDesign.js";
 import { videoEmbedUrl } from "../editor/elementData.js";
@@ -215,6 +216,11 @@ function siteShell(model, css, body) {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(title)}</title>
+${buildSeoMeta({
+  title: model.meta?.title || "Website",
+  description: model.meta?.description,
+  type: "website",
+})}
 ${
   font
     ? `<link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -1,4 +1,5 @@
 import { defaultDocs, markdownToHtml, esc } from "../model/docs.js";
+import { buildSeoMeta } from "./seoMeta.js";
 import { FONTS } from "../data/design.js";
 import { ICONS } from "../data/websiteDesign.js";
 
@@ -240,6 +241,11 @@ function buildPage(model) {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${title}</title>
+${buildSeoMeta({
+  title: model.meta.title || "Docs",
+  description: model.meta.tagline,
+  type: "website",
+})}
 ${fontLink(design)}
 <style>
 ${tokensCss(design)}

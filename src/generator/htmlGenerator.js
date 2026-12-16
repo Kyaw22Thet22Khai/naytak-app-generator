@@ -1,4 +1,5 @@
 import { getDesignTokens, defaultPortfolio } from "../model/portfolio.js";
+import { buildSeoMeta } from "./seoMeta.js";
 import { FONTS } from "../data/design.js";
 
 /**
@@ -453,6 +454,11 @@ export function generatePortfolioSite(model = defaultPortfolio) {
   const head = `<meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(model.profile.name || "Portfolio")} — ${esc(model.profile.title || "")}</title>
+${buildSeoMeta({
+  title: `${model.profile.name || "Portfolio"}${model.profile.title ? ` — ${model.profile.title}` : ""}`,
+  description: model.profile.tagline || model.profile.about,
+  type: "profile",
+})}
 ${font ? `<link rel="preconnect" href="https://fonts.googleapis.com" />\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n<link href="${font.url}" rel="stylesheet" />` : ""}
 <style>${css}</style>`;
 

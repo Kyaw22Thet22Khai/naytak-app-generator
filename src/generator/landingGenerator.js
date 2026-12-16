@@ -1,4 +1,5 @@
 import { defaultLanding } from "../model/landing.js";
+import { buildSeoMeta } from "./seoMeta.js";
 import { FONTS } from "../data/design.js";
 import { ICONS } from "../data/websiteDesign.js";
 
@@ -77,7 +78,7 @@ function heroHtml(model) {
         <a class="btn btn--ghost" href="${attrHref(secondaryUrl)}">${esc(hero.secondaryCta || "Learn more")}</a>
       </div>
     </div>
-    ${image ? `<div class="hero-media"><img src="${attrHref(image)}" alt=""/></div>` : ""}
+    ${image ? `<div class="hero-media"><img src="${attrHref(image)}" alt="${esc(meta.siteName || hero.heading || "Product screenshot")}"/></div>` : ""}
   </div>
 </header>`;
 }
@@ -221,6 +222,12 @@ function pageShell(model, body) {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(title)}</title>
+${buildSeoMeta({
+  title,
+  description: model.hero?.subheading || model.meta.tagline,
+  image: model.hero?.imageUrl,
+  type: "website",
+})}
 ${fontLink(model.design)}
 <style>
 ${tokensCss(model.design)}

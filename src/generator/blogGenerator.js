@@ -1,4 +1,5 @@
 import { getBlogDesignTokens, defaultBlog } from "../model/blog.js";
+import { buildSeoMeta } from "./seoMeta.js";
 import { FONTS } from "../data/design.js";
 
 /**
@@ -108,6 +109,11 @@ function pageShell(model, title, css, body) {
   const head = `<meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(title)}</title>
+${buildSeoMeta({
+  title,
+  description: model.description || model.tagline,
+  type: "website",
+})}
 ${font ? `<link rel="preconnect" href="https://fonts.googleapis.com" />\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n<link href="${font.url}" rel="stylesheet" />` : ""}
 <style>${css}</style>`;
   return `<!DOCTYPE html>
