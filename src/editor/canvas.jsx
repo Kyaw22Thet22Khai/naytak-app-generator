@@ -3,10 +3,11 @@
  * Handles selection, drag-to-move, and corner-resize via pointer events.
  */
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { CANVAS_W } from "../model/website.js";
 import { elementStyle, textEditorStyle } from "./elementData.js";
 import ElementContent from "./renderElement.jsx";
+import { snapBox } from "./snap.js";
 
 function clamp(v, min, max) {
   return Math.min(Math.max(v, min), max);
@@ -26,6 +27,7 @@ export default function Canvas({
   onEndEdit,
 }) {
   const dragRef = useRef(null);
+  const [guides, setGuides] = useState([]);
   const pageH = page.height || 900;
   const editableTypes = ["heading", "text", "button"];
   const primaryId = selectedIds[selectedIds.length - 1];
@@ -81,12 +83,41 @@ export default function Canvas({
     const dx = (e.clientX - d.startX) / zoom;
     const dy = (e.clientY - d.startY) / zoom;
     if (d.mode === "move") {
+      const raw = d.orig.map((o) => ({
+        id: o.id,
+        x: clamp(o.x + dx, 0, CANVAS_W - o.w),
+        y: clamp(o.y + dy, 0, pageH - o.h),
+        w: o.w,
+        h: o.h,
+      }));
+      let sdx = 0;
+      let sdy = 0;
+      // Hold Alt to move freely (no snapping).
+      if (!e.altKey) {
+        // Snap the moved group's bounding box, then shift every element by the
+        // same amount so a multi-selection keeps its internal layout.
+        const minX = Math.min(...raw.map((r) => r.x));
+        const minY = Math.min(...raw.map((r) => r.y));
+        const maxX = Math.max(...raw.map((r) => r.x + r.w));
+        const maxY = Math.max(...raw.map((r) => r.y + r.h));
+        const bbox = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+        const movedSet = new Set(d.orig.map((o) => o.id));
+        const others = page.elements.filter((el) => !movedSet.has(el.id));
+        const snapped = snapBox(
+          bbox,
+          others,
+          { w: CANVAS_W, h: pageH },
+          6 / zoom,
+        );
+        sdx = snapped.x - bbox.x;
+        sdy = snapped.y - bbox.y;
+        setGuides(snapped.guides);
+      } else {
+        setGuides([]);
+      }
       const patches = {};
-      for (const o of d.orig) {
-        patches[o.id] = {
-          x: Math.round(clamp(o.x + dx, 0, CANVAS_W - o.w)),
-          y: Math.round(clamp(o.y + dy, 0, pageH - o.h)),
-        };
+      for (const r of raw) {
+        patches[r.id] = { x: Math.round(r.x + sdx), y: Math.round(r.y + sdy) };
       }
       onMoveElements(patches);
     } else {
@@ -100,6 +131,7 @@ export default function Canvas({
 
   const endDrag = () => {
     dragRef.current = null;
+    setGuides([]);
   };
 
   const stopEditingKey = (e) => {
@@ -123,6 +155,17 @@ export default function Canvas({
       }}
       onPointerDown={() => onSelect(null)}>
       {overlay}
+      {guides.map((g, i) => (
+        <div
+          key={`${g.o}-${g.p}-${i}`}
+          className="ws-guide"
+          style={
+            g.o === "v"
+              ? { left: g.p, top: 0, width: 1 / zoom, height: pageH }
+              : { top: g.p, left: 0, height: 1 / zoom, width: CANVAS_W }
+          }
+        />
+      ))}
       {page.elements.map((el) => {
         const selected = selectedSet.has(el.id);
         const editing = el.id === editingId;

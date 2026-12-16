@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { IconCopy, IconTrash } from "naytak-react-ui";
 import {
   elementStyle,
@@ -6,6 +6,7 @@ import {
   iconPaths,
   shapeClipPath,
 } from "./imageRender.js";
+import { snapBox } from "./snap.js";
 
 /** Render the visual content of one element (fills its absolute box). */
 function ElementContent({ e }) {
@@ -106,6 +107,7 @@ export default function ImageCanvas({
   const { w, h } = model.canvas;
   const artRef = useRef(null);
   const drag = useRef(null);
+  const [guides, setGuides] = useState([]);
 
   const toModel = (clientX, clientY) => {
     const rect = artRef.current.getBoundingClientRect();
@@ -127,6 +129,8 @@ export default function ImageCanvas({
       sy: start.y,
       ox: e.x,
       oy: e.y,
+      w: e.w,
+      h: e.h,
     };
     try {
       ev.currentTarget.setPointerCapture(ev.pointerId);
@@ -160,7 +164,22 @@ export default function ImageCanvas({
     const d = drag.current;
     if (!d || d.mode !== "move") return;
     const cur = toModel(ev.clientX, ev.clientY);
-    onChange(d.id, { x: d.ox + (cur.x - d.sx), y: d.oy + (cur.y - d.sy) });
+    const raw = {
+      x: d.ox + (cur.x - d.sx),
+      y: d.oy + (cur.y - d.sy),
+      w: d.w,
+      h: d.h,
+    };
+    // Hold Alt to move freely (no snapping).
+    if (ev.altKey) {
+      setGuides([]);
+      onChange(d.id, { x: raw.x, y: raw.y });
+      return;
+    }
+    const others = model.elements.filter((e) => e.id !== d.id);
+    const snapped = snapBox(raw, others, { w, h }, 6 / scale);
+    setGuides(snapped.guides);
+    onChange(d.id, { x: snapped.x, y: snapped.y });
   };
 
   const resizeEl = (ev) => {
@@ -175,6 +194,7 @@ export default function ImageCanvas({
 
   const endDrag = () => {
     drag.current = null;
+    setGuides([]);
   };
 
   const selected = model.elements.find((e) => e.id === selectedId) || null;
@@ -233,6 +253,18 @@ export default function ImageCanvas({
               />
             </div>
           )}
+          {interactive &&
+            guides.map((g, i) => (
+              <div
+                key={`${g.o}-${g.p}-${i}`}
+                className="img-guide"
+                style={
+                  g.o === "v"
+                    ? { left: g.p, top: 0, width: 1 / scale, height: h }
+                    : { top: g.p, left: 0, height: 1 / scale, width: w }
+                }
+              />
+            ))}
         </div>
         {showTools && (
           <div
@@ -242,7 +274,7 @@ export default function ImageCanvas({
             {onDuplicate && (
               <button
                 type="button"
-                title="Duplicate"
+                title="Duplicate (Ctrl+D)"
                 aria-label="Duplicate element"
                 onClick={() => onDuplicate(selected.id)}>
                 <IconCopy size={15} />
@@ -252,7 +284,7 @@ export default function ImageCanvas({
               <button
                 type="button"
                 className="danger"
-                title="Delete"
+                title="Delete (Del)"
                 aria-label="Delete element"
                 onClick={() => onRemove(selected.id)}>
                 <IconTrash size={15} />

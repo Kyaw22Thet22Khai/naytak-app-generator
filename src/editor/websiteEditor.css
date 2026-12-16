@@ -338,6 +338,12 @@
   pointer-events: none;
   z-index: 5;
 }
+.ws-guide {
+  position: absolute;
+  background: #f43f5e;
+  pointer-events: none;
+  z-index: 6;
+}
 .ws-resize-handle {
   position: absolute;
   right: -6px;
@@ -674,4 +680,40 @@ html[data-naytak-theme="dark"] .ws-resize-handle {
 }
 .ws-preview-frame {
   border-radius: 18px;
+}
+
+/* ── Responsive: stack the 3 columns on small screens ────────── */
+@media (max-width: 1000px) {
+  /* Let the toolbar wrap instead of squeezing its controls. */
+  .ws-toolbar {
+    flex: none;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 52px;
+    padding: 8px 14px;
+  }
+  .ws-toolbar-title .form-control {
+    width: 130px;
+  }
+
+  /* Stack: canvas on top, then the two panels; the body scrolls. */
+  .ws-body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .ws-center {
+    order: -1;
+    flex: none;
+    height: 56vh;
+    min-height: 320px;
+  }
+  .ws-left,
+  .ws-right {
+    flex: none;
+    width: 100%;
+    max-height: 60vh;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--app-border);
+  }
 }

@@ -71,6 +71,23 @@
   flex-wrap: wrap;
 }
 
+.img-export-opt {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--app-border, rgba(148, 163, 184, 0.3));
+  background: var(--app-surface, #fff);
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.img-export-opt:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 1px;
+}
+
 /* ---------- Body ---------- */
 .img-body {
   display: grid;
@@ -387,6 +404,13 @@
   z-index: 5;
 }
 
+.img-guide {
+  position: absolute;
+  background: #f43f5e;
+  pointer-events: none;
+  z-index: 6;
+}
+
 .img-resize {
   position: absolute;
   right: -6px;
@@ -582,8 +606,16 @@
 
   .img-canvas-wrap {
     order: -1;
-    height: 380px;
+    height: 56vh;
+    min-height: 300px;
+    max-height: 420px;
     flex: none;
+    padding: 14px;
+  }
+
+  /* Center the design in the shorter box instead of pinning it to the top. */
+  .img-stage {
+    align-items: center;
   }
 
   .img-panel {

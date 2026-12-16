@@ -240,6 +240,27 @@ export default function WebsiteEditor({ model, setModel }) {
   const resizeElement = (id, patch) =>
     apply((m) => updateElement(m, activePage.id, id, patch), false);
 
+  // Nudge all selected elements, reading the live model so held arrow keys
+  // accumulate correctly regardless of render timing.
+  const nudgeSelected = (dx, dy) => {
+    if (!selectedIds.length) return;
+    apply((m) => ({
+      ...m,
+      pages: m.pages.map((p) =>
+        p.id !== activePage.id
+          ? p
+          : {
+              ...p,
+              elements: p.elements.map((e) =>
+                selectedIds.includes(e.id)
+                  ? { ...e, x: e.x + dx, y: e.y + dy }
+                  : e,
+              ),
+            },
+      ),
+    }));
+  };
+
   const duplicateSelected = () => {
     if (!selectedIds.length) return;
     const { model: next, newIds } = duplicateElements(
@@ -274,6 +295,75 @@ export default function WebsiteEditor({ model, setModel }) {
     if (!selectedIds.length) return;
     apply((m) => reorderElements(m, activePage.id, selectedIds, toFront), true);
   };
+
+  // ---- keyboard shortcuts ----
+  // Keep latest state/handlers in a ref so the window listener below can stay
+  // subscribed once instead of re-binding on every render.
+  const kbRef = useRef(null);
+  // Ref-only sync (no setState called here); runs every render by design.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    kbRef.current = {
+      selectedIds,
+      editingId,
+      deleteSelected,
+      duplicateSelected,
+      nudgeSelected,
+      setSelectedIds,
+      setEditingId,
+      undo,
+      redo,
+    };
+  });
+  useEffect(() => {
+    const onKey = (e) => {
+      const s = kbRef.current;
+      if (!s) return;
+      const t = e.target;
+      const typing =
+        t &&
+        (t.tagName === "INPUT" ||
+          t.tagName === "TEXTAREA" ||
+          t.isContentEditable);
+      const mod = e.ctrlKey || e.metaKey;
+
+      if (!typing && mod && (e.key === "z" || e.key === "Z")) {
+        e.preventDefault();
+        if (e.shiftKey) s.redo();
+        else s.undo();
+        return;
+      }
+      if (!typing && mod && (e.key === "y" || e.key === "Y")) {
+        e.preventDefault();
+        s.redo();
+        return;
+      }
+      if (e.key === "Escape") {
+        if (s.selectedIds.length) s.setSelectedIds([]);
+        s.setEditingId(null);
+        return;
+      }
+      if (typing || s.editingId || !s.selectedIds.length) return;
+
+      if (e.key === "Delete" || e.key === "Backspace") {
+        e.preventDefault();
+        s.deleteSelected();
+      } else if (mod && (e.key === "d" || e.key === "D")) {
+        e.preventDefault();
+        s.duplicateSelected();
+      } else if (e.key.startsWith("Arrow")) {
+        e.preventDefault();
+        const step = e.shiftKey ? 10 : 1;
+        const dx =
+          e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0;
+        const dy =
+          e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
+        if (dx || dy) s.nudgeSelected(dx, dy);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const handleAddPage = () => {
     const page = {

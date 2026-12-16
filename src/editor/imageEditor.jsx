@@ -21,7 +21,8 @@ import {
   reorderElement,
 } from "../model/image.js";
 import {
-  downloadImagePng,
+  downloadImage,
+  imageExtension,
   copyImageToClipboard,
 } from "../generator/imageGenerator.js";
 import ImageCanvas from "./imageCanvas.jsx";
@@ -35,6 +36,8 @@ export default function ImageEditor({ model, setModel }) {
   const [selectedId, setSelectedId] = useState(null);
   const [stageW, setStageW] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [exportFormat, setExportFormat] = useState("png");
+  const [exportScale, setExportScale] = useState(1);
   const [historyState, setHistoryState] = useState({
     canUndo: false,
     canRedo: false,
@@ -150,6 +153,17 @@ export default function ImageEditor({ model, setModel }) {
       true,
     );
   };
+  // Nudge the selected element by a delta, reading the live model so held
+  // arrow keys accumulate correctly regardless of render timing.
+  const nudgeSelected = (dx, dy) => {
+    if (!selectedId) return;
+    apply((m) => ({
+      ...m,
+      elements: m.elements.map((e) =>
+        e.id === selectedId ? { ...e, x: e.x + dx, y: e.y + dy } : e,
+      ),
+    }));
+  };
   const patchBackground = (patch) =>
     apply((m) => ({ ...m, background: { ...m.background, ...patch } }));
   const patchFilter = (patch) =>
@@ -176,12 +190,83 @@ export default function ImageEditor({ model, setModel }) {
     setSelectedId(null);
   };
 
+  // ---- keyboard shortcuts ----
+  // Keep latest state/handlers in a ref so the window listener below can stay
+  // subscribed once instead of re-binding on every render.
+  const kbRef = useRef(null);
+  // Ref-only sync (no setState called here); runs every render by design.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    kbRef.current = {
+      selectedId,
+      handleRemove,
+      handleDuplicate,
+      nudgeSelected,
+      setSelectedId,
+      undo,
+      redo,
+    };
+  });
+  useEffect(() => {
+    const onKey = (e) => {
+      const s = kbRef.current;
+      if (!s) return;
+      const t = e.target;
+      const typing =
+        t &&
+        (t.tagName === "INPUT" ||
+          t.tagName === "TEXTAREA" ||
+          t.isContentEditable);
+      const mod = e.ctrlKey || e.metaKey;
+
+      if (!typing && mod && (e.key === "z" || e.key === "Z")) {
+        e.preventDefault();
+        if (e.shiftKey) s.redo();
+        else s.undo();
+        return;
+      }
+      if (!typing && mod && (e.key === "y" || e.key === "Y")) {
+        e.preventDefault();
+        s.redo();
+        return;
+      }
+      if (e.key === "Escape") {
+        if (s.selectedId) s.setSelectedId(null);
+        return;
+      }
+      if (typing || !s.selectedId) return;
+
+      if (e.key === "Delete" || e.key === "Backspace") {
+        e.preventDefault();
+        s.handleRemove(s.selectedId);
+      } else if (mod && (e.key === "d" || e.key === "D")) {
+        e.preventDefault();
+        s.handleDuplicate(s.selectedId);
+      } else if (e.key.startsWith("Arrow")) {
+        e.preventDefault();
+        const step = e.shiftKey ? 10 : 1;
+        const dx =
+          e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0;
+        const dy =
+          e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
+        if (dx || dy) s.nudgeSelected(dx, dy);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   // ---- export ----
   const handleExport = async () => {
     setBusy(true);
+    const suffix = exportScale > 1 ? `@${exportScale}x` : "";
+    const name = `${imageSlug(model)}${suffix}.${imageExtension(exportFormat)}`;
     try {
-      await downloadImagePng(model, `${imageSlug(model)}.png`);
-      toast.success(`Downloading ${imageSlug(model)}.png`);
+      await downloadImage(model, name, {
+        scale: exportScale,
+        format: exportFormat,
+      });
+      toast.success(`Downloading ${name}`);
     } catch {
       toast.error("Couldn't export the image.");
     } finally {
@@ -241,12 +326,30 @@ export default function ImageEditor({ model, setModel }) {
           <Button variant="light" size="sm" onClick={handleCopy}>
             <IconCopy size={16} /> Copy
           </Button>
+          <select
+            className="img-export-opt"
+            value={exportFormat}
+            onChange={(e) => setExportFormat(e.target.value)}
+            aria-label="Export format">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPG</option>
+            <option value="webp">WebP</option>
+          </select>
+          <select
+            className="img-export-opt"
+            value={exportScale}
+            onChange={(e) => setExportScale(Number(e.target.value))}
+            aria-label="Export resolution">
+            <option value={1}>1×</option>
+            <option value={2}>2×</option>
+            <option value={3}>3×</option>
+          </select>
           <Button
             variant="primary"
             size="sm"
             onClick={handleExport}
             disabled={busy}>
-            <IconDownload size={16} /> Export PNG
+            <IconDownload size={16} /> Export
           </Button>
         </div>
       </div>
