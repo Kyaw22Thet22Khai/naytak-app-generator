@@ -20,7 +20,7 @@ import {
   IconArrowDown,
 } from "naytak-react-ui";
 import { COLOR_PRESETS, FONTS } from "../data/design.js";
-import { ICONS } from "../data/websiteDesign.js";
+import { ICONS, WEBSITE_THEMES } from "../data/websiteDesign.js";
 import { ImageUpload } from "../wizard/ui.jsx";
 
 const HEX_RE = /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/;
@@ -208,6 +208,7 @@ export default function PropertiesPanel({
   updateRect,
   updatePage,
   updateSite,
+  applyTheme,
   duplicateSelected,
   deleteSelected,
   reorder,
@@ -292,6 +293,37 @@ export default function PropertiesPanel({
             value={model.design.font}
             onChange={(v) => updateSite("design.font", v)}
           />
+        </Section>
+        <Section title="Themes">
+          <p className="ws-prop-label" style={{ margin: "0 0 8px" }}>
+            One click sets the font and colors for the whole site.
+          </p>
+          <div className="wz-theme-grid">
+            {WEBSITE_THEMES.map((t) => {
+              const active =
+                model.design.font === t.font &&
+                model.design.pageBg === t.pageBg &&
+                model.design.navText === t.navText;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  className={`wz-theme-chip${active ? " active" : ""}`}
+                  onClick={() => applyTheme?.(t)}
+                  title={t.desc}
+                  aria-pressed={active}>
+                  <span
+                    className="wz-theme-swatch"
+                    style={{
+                      background: `linear-gradient(135deg, ${t.pageBg} 0 50%, ${t.navText} 50% 100%)`,
+                    }}
+                    aria-hidden="true"
+                  />
+                  <span className="wz-theme-name">{t.name}</span>
+                </button>
+              );
+            })}
+          </div>
         </Section>
         <div className="ws-prop-section">
           <p className="ws-prop-label" style={{ margin: 0 }}>

@@ -162,6 +162,24 @@ export default function WebsiteEditor({ model, setModel }) {
   const updateSite = (path, value) =>
     apply((m) => updatePath(m, path, value), false);
 
+  // Apply a quick site theme: font + page/nav colors, and repaint every
+  // page background to match — one undo step.
+  const applyTheme = (theme) =>
+    apply(
+      (m) => ({
+        ...m,
+        design: {
+          ...m.design,
+          font: theme.font,
+          pageBg: theme.pageBg,
+          navBg: theme.navBg,
+          navText: theme.navText,
+        },
+        pages: m.pages.map((p) => ({ ...p, bg: theme.pageBg })),
+      }),
+      true,
+    );
+
   const updatePageSettings = (patch) =>
     apply((m) => updatePage(m, activePage.id, patch), false);
 
@@ -550,6 +568,7 @@ export default function WebsiteEditor({ model, setModel }) {
             updateRect={updateRect}
             updatePage={updatePageSettings}
             updateSite={updateSite}
+            applyTheme={applyTheme}
             duplicateSelected={duplicateSelected}
             deleteSelected={deleteSelected}
             reorder={reorder}

@@ -705,3 +705,65 @@ export const WEBSITE_TEMPLATES = [
     ],
   },
 ];
+
+/**
+ * Quick site themes. Clicking one sets the site font, page background, and
+ * nav bar colors, and repaints every page's background to match. All of it
+ * stays editable in the Site and Page controls, and one undo reverts it.
+ */
+export const WEBSITE_THEMES = [
+  {
+    id: "web-clean",
+    name: "Clean",
+    font: "Inter",
+    pageBg: "#ffffff",
+    navBg: "#ffffff",
+    navText: "#0f172a",
+    desc: "Crisp white & ink.",
+  },
+  {
+    id: "web-midnight",
+    name: "Midnight",
+    font: "Space Grotesk",
+    pageBg: "#0f172a",
+    navBg: "#0f172a",
+    navText: "#f8fafc",
+    desc: "Dark slate, bold type.",
+  },
+  {
+    id: "web-sand",
+    name: "Sand",
+    font: "DM Sans",
+    pageBg: "#faf6f0",
+    navBg: "#fffdf9",
+    navText: "#44403c",
+    desc: "Soft sand & warm ink.",
+  },
+  {
+    id: "web-ocean",
+    name: "Ocean",
+    font: "Manrope",
+    pageBg: "#f0f9ff",
+    navBg: "#ffffff",
+    navText: "#0c4a6e",
+    desc: "Cool airy blues.",
+  },
+  {
+    id: "web-forest",
+    name: "Forest",
+    font: "Sora",
+    pageBg: "#f0fdf4",
+    navBg: "#ffffff",
+    navText: "#14532d",
+    desc: "Fresh green calm.",
+  },
+  {
+    id: "web-mono",
+    name: "Mono",
+    font: "Space Grotesk",
+    pageBg: "#fafafa",
+    navBg: "#111111",
+    navText: "#fafafa",
+    desc: "High-contrast monochrome.",
+  },
+];
