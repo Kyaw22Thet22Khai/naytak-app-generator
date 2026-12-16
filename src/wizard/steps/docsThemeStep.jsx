@@ -12,9 +12,18 @@ import {
   FONTS,
   THEME_MODES,
 } from "../../data/design.js";
-import { DOCS_TEMPLATES } from "../../data/docsDesign.js";
+import { DOCS_TEMPLATES, DOCS_THEMES } from "../../data/docsDesign.js";
 
 const HEX_RE = /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/;
+
+/** Apply a quick theme: sets the layout, mode, palette, and font at once. */
+function applyTheme(update, theme) {
+  update("design.template", theme.template);
+  update("design.theme", theme.mode);
+  update("design.primary", theme.primary);
+  update("design.accent", theme.accent);
+  update("design.font", theme.font);
+}
 
 function normalizeHex(value) {
   const s = String(value || "").trim();
@@ -137,6 +146,37 @@ export default function DocsThemeStep({ model, update }) {
 
   return (
     <div className="wz-step">
+      <section>
+        <h3 className="wz-heading">Quick themes</h3>
+        <p className="wz-hint">One click sets the layout, colors, and font.</p>
+        <div className="wz-theme-grid">
+          {DOCS_THEMES.map((t) => {
+            const active =
+              design.template === t.template &&
+              design.primary === t.primary &&
+              design.accent === t.accent;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                className={`wz-theme-chip${active ? " active" : ""}`}
+                onClick={() => applyTheme(update, t)}
+                title={t.desc}
+                aria-pressed={active}>
+                <span
+                  className="wz-theme-swatch"
+                  style={{
+                    background: `linear-gradient(135deg, ${t.primary} 0 50%, ${t.accent} 50% 100%)`,
+                  }}
+                  aria-hidden="true"
+                />
+                <span className="wz-theme-name">{t.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       <section>
         <h3 className="wz-heading">Layout</h3>
         <p className="wz-hint">Pick how readers navigate your documentation.</p>

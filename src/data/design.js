@@ -460,14 +460,14 @@ export const THEMES = [
   },
   // ── More Classic ───────────────────────────────────────────
   {
-    id: "classic-forest",
-    name: "Forest",
+    id: "classic-pine",
+    name: "Pine",
     template: "classic",
     mode: "light",
-    primary: "#15803d",
-    accent: "#0d9488",
+    primary: "#166534",
+    accent: "#ca8a04",
     font: "Sora",
-    desc: "Fresh forest green & teal.",
+    desc: "Deep pine green & gold.",
   },
   {
     id: "classic-crimson",
@@ -481,14 +481,14 @@ export const THEMES = [
   },
   // ── More Split ─────────────────────────────────────────────
   {
-    id: "split-slate",
-    name: "Slate Pro",
+    id: "split-steel",
+    name: "Steel",
     template: "split",
     mode: "light",
     primary: "#334155",
-    accent: "#0ea5e9",
+    accent: "#f59e0b",
     font: "Inter",
-    desc: "Professional slate & sky blue.",
+    desc: "Cool steel with warm amber.",
   },
   {
     id: "split-sunset",

@@ -145,7 +145,7 @@ export default function LandingThemeStep({ model, update }) {
       <section>
         <h3 className="wz-heading">Quick themes</h3>
         <p className="wz-hint">One click sets the layout, colors, and font.</p>
-        <div className="ln-theme-grid">
+        <div className="wz-theme-grid">
           {LANDING_THEMES.map((t) => {
             const active =
               design.template === t.template &&
@@ -155,18 +155,18 @@ export default function LandingThemeStep({ model, update }) {
               <button
                 key={t.id}
                 type="button"
-                className={`ln-theme-chip${active ? " active" : ""}`}
+                className={`wz-theme-chip${active ? " active" : ""}`}
                 onClick={() => applyTheme(update, t)}
                 title={t.desc}
                 aria-pressed={active}>
                 <span
-                  className="ln-theme-swatch"
+                  className="wz-theme-swatch"
                   style={{
                     background: `linear-gradient(135deg, ${t.primary} 0 50%, ${t.accent} 50% 100%)`,
                   }}
                   aria-hidden="true"
                 />
-                <span className="ln-theme-name">{t.name}</span>
+                <span className="wz-theme-name">{t.name}</span>
               </button>
             );
           })}
