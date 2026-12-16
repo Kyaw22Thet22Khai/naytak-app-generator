@@ -11,6 +11,7 @@ import {
   IconPlus,
 } from "naytak-react-ui";
 import {
+  CharCount,
   ImageUpload,
   RemoveButton,
   TagAdder,
@@ -93,6 +94,11 @@ export default function BlogPostsStep({ model, update, fieldErrors }) {
                         value={p.excerpt}
                         onChange={(e) => patch(i, { excerpt: e.target.value })}
                         placeholder="A one or two sentence summary shown in the post list."
+                      />
+                      <CharCount
+                        value={p.excerpt}
+                        recommended={160}
+                        hint="shows in the post list & previews"
                       />
                     </GridItem>
                     <GridItem xs={12}>

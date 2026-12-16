@@ -25,37 +25,37 @@ const STEP_DEFS = [
   {
     title: "Site",
     desc: "Set your product name and the tagline visitors see first.",
-    anchor: "ln-top",
+    anchor: "#ln-top",
     component: LandingSiteStep,
   },
   {
     title: "Hero",
     desc: "Craft the headline, subtext, and main call-to-action.",
-    anchor: "ln-top",
+    anchor: "#ln-top",
     component: LandingHeroStep,
   },
   {
     title: "Features",
     desc: "List the features that make your product shine.",
-    anchor: "ln-features",
+    anchor: "#ln-features",
     component: LandingFeaturesStep,
   },
   {
     title: "Pricing",
     desc: "Add pricing plans and what each one includes.",
-    anchor: "ln-pricing",
+    anchor: "#ln-pricing",
     component: LandingPricingStep,
   },
   {
     title: "FAQ & Contact",
     desc: "Answer common questions and add a way to get in touch.",
-    anchor: "ln-faq",
+    anchor: "#ln-faq",
     component: LandingFaqContactStep,
   },
   {
     title: "Theme",
     desc: "Pick fonts and the overall visual style.",
-    anchor: "ln-top",
+    anchor: "#ln-top",
     component: LandingThemeStep,
   },
   {

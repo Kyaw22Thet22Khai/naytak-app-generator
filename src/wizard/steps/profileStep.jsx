@@ -46,6 +46,11 @@ export default function ProfileStep({ model, update, fieldErrors }) {
             onChange={(e) => update("profile.about", e.target.value)}
             placeholder="Tell your story…"
           />
+          <CharCount
+            value={p.about}
+            recommended={250}
+            hint="a short intro reads best"
+          />
         </GridItem>
         <GridItem xs={12}>
           <WzField error={err("profile.email")}>

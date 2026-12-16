@@ -26,31 +26,31 @@ const STEP_DEFS = [
   {
     title: "Profile",
     desc: "Tell visitors who you are — your name, role, and how to reach you.",
-    anchor: "pf-hero",
+    anchor: "#pf-hero",
     component: ProfileStep,
   },
   {
     title: "Content",
     desc: "Write your bio and list the skills you want to highlight.",
-    anchor: "pf-about",
+    anchor: "#pf-about",
     component: ContentStep,
   },
   {
     title: "Work",
     desc: "Showcase the projects and experience you're proud of.",
-    anchor: "pf-projects",
+    anchor: "#pf-projects",
     component: ProjectsStep,
   },
   {
     title: "Theme",
     desc: "Choose fonts and layout that fit your personal style.",
-    anchor: "pf-hero",
+    anchor: "#pf-hero",
     component: ThemeStep,
   },
   {
     title: "Color",
     desc: "Pick an accent palette for buttons, links, and highlights.",
-    anchor: "pf-hero",
+    anchor: "#pf-hero",
     component: ColorStep,
   },
   {

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Alert,
   Button,
@@ -22,21 +22,25 @@ const STEP_DEFS = [
   {
     title: "Site",
     desc: "Name your knowledge base and set its tagline.",
+    anchor: "top",
     component: DocsSiteStep,
   },
   {
     title: "Content",
     desc: "Add the sections and pages for your documentation.",
+    anchor: ".dc-main",
     component: DocsContentStep,
   },
   {
     title: "Theme",
     desc: "Pick fonts and the look of your docs site.",
+    anchor: "top",
     component: DocsThemeStep,
   },
   {
     title: "Export",
     desc: "Review and download your docs as a static site.",
+    anchor: null,
     component: DocsExportStep,
   },
 ];
@@ -46,8 +50,18 @@ export default function DocsWizard({
   setModel,
   pristine,
   onLoadSample,
+  onFocusSection,
 }) {
   const [step, setStep] = useState(0);
+  const firstFocus = useRef(true);
+  // On step change, nudge the live preview to the matching section.
+  useEffect(() => {
+    if (firstFocus.current) {
+      firstFocus.current = false;
+      return;
+    }
+    onFocusSection?.(STEP_DEFS[step].anchor);
+  }, [step, onFocusSection]);
   const [attempted, setAttempted] = useState(false);
   const update = (path, value) => setModel((m) => updatePath(m, path, value));
   const StepComponent = STEP_DEFS[step].component;

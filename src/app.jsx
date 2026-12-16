@@ -175,7 +175,19 @@ export default function App() {
     if (!previewFocus?.anchor) return;
     const stage = stageRef.current;
     if (!stage) return;
-    const el = stage.querySelector(`#${CSS.escape(previewFocus.anchor)}`);
+    // "top" is a sentinel meaning scroll the preview back to the start.
+    if (previewFocus.anchor === "top") {
+      stage.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    // Otherwise anchor is a full CSS selector (e.g. "#ln-features", ".dc-main",
+    // "article") so each generator can point at whatever its preview renders.
+    let el = null;
+    try {
+      el = stage.querySelector(previewFocus.anchor);
+    } catch {
+      el = null;
+    }
     if (!el) return;
     const sr = stage.getBoundingClientRect();
     const r = el.getBoundingClientRect();
@@ -316,6 +328,7 @@ export default function App() {
                   setModel={setBlogModel}
                   pristine={isSame(blogModel, defaultBlog)}
                   onLoadSample={loadSample}
+                  onFocusSection={focusSection}
                 />
               ) : isLanding ? (
                 <LandingWizard
@@ -331,6 +344,7 @@ export default function App() {
                   setModel={setDocsModel}
                   pristine={isSame(docsModel, defaultDocs)}
                   onLoadSample={loadSample}
+                  onFocusSection={focusSection}
                 />
               ) : (
                 <PortfolioWizard

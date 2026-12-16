@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Alert,
   Button,
@@ -23,26 +23,31 @@ const STEP_DEFS = [
   {
     title: "Site",
     desc: "Name your blog, add an author, and link your socials.",
+    anchor: "top",
     component: BlogSiteStep,
   },
   {
     title: "Posts",
     desc: "Write your posts — titles, dates, tags, and content.",
+    anchor: "article",
     component: BlogPostsStep,
   },
   {
     title: "Theme",
     desc: "Pick a template and fonts for your blog's look.",
+    anchor: "top",
     component: BlogThemeStep,
   },
   {
     title: "Color",
     desc: "Choose the accent colors for links and highlights.",
+    anchor: "top",
     component: BlogColorStep,
   },
   {
     title: "Export",
     desc: "Review and download your blog as static files.",
+    anchor: null,
     component: BlogExportStep,
   },
 ];
@@ -52,8 +57,18 @@ export default function BlogWizard({
   setModel,
   pristine,
   onLoadSample,
+  onFocusSection,
 }) {
   const [step, setStep] = useState(0);
+  const firstFocus = useRef(true);
+  // On step change, nudge the live preview to the matching section.
+  useEffect(() => {
+    if (firstFocus.current) {
+      firstFocus.current = false;
+      return;
+    }
+    onFocusSection?.(STEP_DEFS[step].anchor);
+  }, [step, onFocusSection]);
   const [attempted, setAttempted] = useState(false);
   const update = (path, value) => setModel((m) => updatePath(m, path, value));
   const StepComponent = STEP_DEFS[step].component;

@@ -19,6 +19,11 @@ export default function LandingHeroStep({ model, update, fieldErrors }) {
                 placeholder="Analytics that feel effortless"
               />
             </WzField>
+            <CharCount
+              value={h.heading}
+              recommended={60}
+              hint="punchy & clear"
+            />
           </GridItem>
           <GridItem xs={12}>
             <Textarea
