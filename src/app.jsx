@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import {
   Button,
   SegmentedControl,
@@ -28,16 +28,18 @@ import {
 import { defaultDocs, sampleDocs, DOCS_STORAGE_KEY } from "./model/docs.js";
 import { defaultImage, sampleImage, IMAGE_STORAGE_KEY } from "./model/image.js";
 import { usePersistedModel } from "./persist/usePersistedModel.js";
-import PortfolioWizard from "./wizard/portfolioWizard.jsx";
-import PortfolioPreview from "./preview/portfolioPreview.jsx";
-import BlogWizard from "./wizard/blogWizard.jsx";
-import BlogPreview from "./preview/blogPreview.jsx";
-import LandingWizard from "./wizard/landingWizard.jsx";
-import LandingSite from "./preview/landingPreview.jsx";
-import DocsWizard from "./wizard/docsWizard.jsx";
-import DocsSite from "./preview/docsPreview.jsx";
-import WebsiteEditor from "./editor/websiteEditor.jsx";
-import ImageEditor from "./editor/imageEditor.jsx";
+// Each generator is a separate lazy chunk, loaded only when opened — the
+// launcher/home shell stays small and loads fast.
+const PortfolioWizard = lazy(() => import("./wizard/portfolioWizard.jsx"));
+const PortfolioPreview = lazy(() => import("./preview/portfolioPreview.jsx"));
+const BlogWizard = lazy(() => import("./wizard/blogWizard.jsx"));
+const BlogPreview = lazy(() => import("./preview/blogPreview.jsx"));
+const LandingWizard = lazy(() => import("./wizard/landingWizard.jsx"));
+const LandingSite = lazy(() => import("./preview/landingPreview.jsx"));
+const DocsWizard = lazy(() => import("./wizard/docsWizard.jsx"));
+const DocsSite = lazy(() => import("./preview/docsPreview.jsx"));
+const WebsiteEditor = lazy(() => import("./editor/websiteEditor.jsx"));
+const ImageEditor = lazy(() => import("./editor/imageEditor.jsx"));
 import "./preview/sectionThemes.css";
 import "./app.css";
 
@@ -279,8 +281,10 @@ export default function App() {
       <main
         data-mobile-view={mobileView}
         className={`app-main${isWebsite || isImage ? " app-main--editor" : ""}`}>
-        {screen === "home" ? (
-          <Launcher onSelect={openGenerator} />
+        <Suspense
+          fallback={<div className="app-loading">Loading generator…</div>}>
+          {screen === "home" ? (
+            <Launcher onSelect={openGenerator} />
         ) : isWebsite ? (
           <WebsiteEditor model={websiteModel} setModel={setWebsiteModel} />
         ) : isImage ? (
@@ -368,6 +372,7 @@ export default function App() {
             </section>
           </>
         )}
+        </Suspense>
       </main>
     </div>
   );

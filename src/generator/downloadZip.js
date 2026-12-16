@@ -1,7 +1,8 @@
-import JSZip from "jszip";
-
 /** Download a { path: content } file map as a ZIP archive. */
 export async function downloadFilesAsZip(files, zipName = "portfolio.zip") {
+  // Load JSZip on demand so it stays out of the initial bundle — it is only
+  // needed the moment a user exports a ZIP.
+  const { default: JSZip } = await import("jszip");
   const zip = new JSZip();
   for (const [path, content] of Object.entries(files)) {
     zip.file(path, content);

@@ -105,6 +105,17 @@ body {
   background: var(--app-bg);
 }
 
+/* Suspense fallback while a generator chunk loads. */
+.app-loading {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  color: var(--app-muted);
+  font-size: 14px;
+}
+
 /* Mobile Edit | Preview switcher — hidden on desktop, shown ≤1000px. */
 .app-mobile-tabs {
   display: none;
