@@ -27,6 +27,11 @@ import {
 } from "./model/landing.js";
 import { defaultDocs, sampleDocs, DOCS_STORAGE_KEY } from "./model/docs.js";
 import { defaultImage, sampleImage, IMAGE_STORAGE_KEY } from "./model/image.js";
+import {
+  defaultSocial,
+  sampleSocial,
+  SOCIAL_STORAGE_KEY,
+} from "./model/social.js";
 import { usePersistedModel } from "./persist/usePersistedModel.js";
 // Each generator is a separate lazy chunk, loaded only when opened — the
 // launcher/home shell stays small and loads fast.
@@ -40,6 +45,7 @@ const DocsWizard = lazy(() => import("./wizard/docsWizard.jsx"));
 const DocsSite = lazy(() => import("./preview/docsPreview.jsx"));
 const WebsiteEditor = lazy(() => import("./editor/websiteEditor.jsx"));
 const ImageEditor = lazy(() => import("./editor/imageEditor.jsx"));
+const SocialStudio = lazy(() => import("./editor/socialStudio.jsx"));
 import "./preview/sectionThemes.css";
 import "./app.css";
 
@@ -82,6 +88,11 @@ const GENERATORS = {
     title: "Image",
     subtitle: "Posters, social & quote cards",
     icon: "🎨",
+  },
+  social: {
+    title: "Social",
+    subtitle: "One post, every platform",
+    icon: "📣",
   },
 };
 
@@ -166,6 +177,10 @@ export default function App() {
     defaultImage,
     IMAGE_STORAGE_KEY,
   );
+  const [socialModel, setSocialModel] = usePersistedModel(
+    defaultSocial,
+    SOCIAL_STORAGE_KEY,
+  );
 
   // Smart preview: scroll the live preview to the section matching the active
   // wizard step and briefly flash it, keeping edits and output connected.
@@ -211,6 +226,7 @@ export default function App() {
   const isLanding = screen === "landing";
   const isDocs = screen === "docs";
   const isImage = screen === "image";
+  const isSocial = screen === "social";
   const active = screen === "home" ? "portfolio" : screen;
 
   const goHome = () => {
@@ -240,6 +256,9 @@ export default function App() {
     } else if (isImage) {
       localStorage.removeItem(IMAGE_STORAGE_KEY);
       setImageModel(defaultImage);
+    } else if (isSocial) {
+      localStorage.removeItem(SOCIAL_STORAGE_KEY);
+      setSocialModel(defaultSocial);
     } else {
       localStorage.removeItem(STORAGE_KEY);
       setPortfolioModel(defaultPortfolio);
@@ -253,6 +272,7 @@ export default function App() {
     else if (isLanding) setLandingModel(structuredClone(sampleLanding));
     else if (isDocs) setDocsModel(structuredClone(sampleDocs));
     else if (isImage) setImageModel(structuredClone(sampleImage));
+    else if (isSocial) setSocialModel(structuredClone(sampleSocial));
     else setPortfolioModel(structuredClone(samplePortfolio));
   };
 
@@ -292,7 +312,7 @@ export default function App() {
 
       <main
         data-mobile-view={mobileView}
-        className={`app-main${isWebsite || isImage ? " app-main--editor" : ""}`}>
+        className={`app-main${isWebsite || isImage || isSocial ? " app-main--editor" : ""}`}>
         <Suspense
           fallback={<div className="app-loading">Loading generator…</div>}>
           {screen === "home" ? (
@@ -301,6 +321,8 @@ export default function App() {
           <WebsiteEditor model={websiteModel} setModel={setWebsiteModel} />
         ) : isImage ? (
           <ImageEditor model={imageModel} setModel={setImageModel} />
+        ) : isSocial ? (
+          <SocialStudio model={socialModel} setModel={setSocialModel} />
         ) : (
           <>
             <div className="app-mobile-tabs" role="tablist" aria-label="View">

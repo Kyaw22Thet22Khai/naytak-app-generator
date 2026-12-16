@@ -787,7 +787,8 @@ body {
 }
 
 @media (max-width: 1240px) {
-  .app-main {
+  /* Narrow the wizard column — but editors stay a single full-width column. */
+  .app-main:not(.app-main--editor) {
     grid-template-columns: 420px 1fr;
   }
 }

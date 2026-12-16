@@ -1,0 +1,183 @@
+/* Social Post Studio — layered on top of imageEditor.css. */
+
+.sps-fit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+}
+.sps-fit-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-text-muted, #64748b);
+}
+
+/* Right-panel tabs (Design | Platforms) */
+.sps-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--app-border, #e2e8f0);
+  flex: none;
+}
+.sps-tabs button {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--app-text-muted, #64748b);
+  cursor: pointer;
+}
+.sps-tabs button:hover {
+  background: var(--app-surface-2, #f1f5f9);
+}
+.sps-tabs button.active {
+  background: var(--app-surface-2, #f1f5f9);
+  border-color: var(--app-border, #e2e8f0);
+  color: var(--app-text, #0f172a);
+}
+
+.sps-right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.sps-scroll {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sps-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Platform picker chips, grouped by platform */
+.sps-group {
+  margin-top: 8px;
+}
+.sps-group-head {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--app-text, #0f172a);
+  margin-bottom: 6px;
+}
+.sps-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sps-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--app-border, #e2e8f0);
+  border-radius: 999px;
+  background: var(--app-surface, #fff);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-text, #0f172a);
+  cursor: pointer;
+}
+.sps-chip:hover {
+  border-color: var(--app-primary, #f43f5e);
+}
+.sps-chip.active {
+  background: var(--app-primary, #f43f5e);
+  border-color: var(--app-primary, #f43f5e);
+  color: #fff;
+}
+.sps-chip .sps-dim {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+/* Per-platform preview cards */
+.sps-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sps-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--app-text-muted, #64748b);
+  border: 1px dashed var(--app-border, #e2e8f0);
+  border-radius: 12px;
+}
+.sps-card {
+  border: 1px solid var(--app-border, #e2e8f0);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--app-surface, #fff);
+}
+.sps-card-media {
+  width: 100%;
+  background:
+    repeating-conic-gradient(#0000000d 0% 25%, transparent 0% 50%) 50% / 20px
+    20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 260px;
+}
+.sps-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sps-card-ph {
+  width: 100%;
+  aspect-ratio: inherit;
+  min-height: 80px;
+  background: var(--app-surface-2, #f1f5f9);
+}
+.sps-card-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sps-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--app-text, #0f172a);
+}
+.sps-card-sub {
+  font-size: 11px;
+  color: var(--app-text-muted, #64748b);
+}
+.sps-over {
+  color: var(--app-danger, #e11d48);
+  font-weight: 700;
+}
+.sps-card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.sps-card-actions button {
+  flex: 1;
+  min-width: 84px;
+}
+
+/* Mobile: the studio stacks like the image editor. */
+@media (max-width: 1000px) {
+  .sps-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--app-surface, #fff);
+  }
+}
